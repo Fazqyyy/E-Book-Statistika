@@ -1,7 +1,6 @@
 ---
 # title: "Kata Pengantar"
 author: "Fadilah Al Zidny"
-description: "Deskripsi Singkat"
 ---
 
 # Kata Pengantar {.unnumbered}

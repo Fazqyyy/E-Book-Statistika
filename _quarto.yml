@@ -6,12 +6,12 @@ project:
     - images/author/fadil.png
     - epub-reader.html
     - assets/epub-reader.js
+    - images/logo/*
 
 book:
   title: "E-book Statistika"
   author: "Fadilah Al Zidny"
   date: today
-  description: "Deskripsi singkat tentang buku"
   cover-image: images\cover_book.png
   repo-url: https://github.com/Fazqyyy/E-Book-Statistika
   repo-actions: [edit, issue]
