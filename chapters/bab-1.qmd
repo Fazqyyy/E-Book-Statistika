@@ -43,7 +43,7 @@ Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tam
 
 ---
 
-# Tiga Distribusi yang Harus Dibedakan
+## Tiga Distribusi yang Harus Dibedakan
 
 | Distribusi | Isinya | Jumlah nilai | Contoh |
 |:-----------|:-------|:------------:|:-------|
@@ -53,7 +53,7 @@ Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tam
 
 Distribusi sampling adalah konsep **teoretis**: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat "melihatnya".
 
-## Populasi Simulasi
+### Populasi Simulasi
 
 Kita memakai populasi 20.000 mahasiswa dengan variabel waktu layar harian (jam) yang menjulur kanan -- bentuk yang sengaja dipilih jauh dari lonceng.
 
@@ -65,6 +65,19 @@ mu    <- mean(populasi)
 sigma <- sqrt(mean((populasi - mu)^2))                   # SD populasi (pembagi N)
 c(N = N, mu = round(mu, 3), sigma = round(sigma, 3))
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(909)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `N <- 20000` : menyimpan nilai tersebut ke variabel `N`.
+- `round(rgamma(N, shape = 2, rate = 0.4), 2)` : membulatkan angka.
+- `rgamma(N, shape = 2, rate = 0.4)` : membuat data acak berdistribusi gamma (menjulur ke kanan).
+- `mean(populasi)` : menghitung rata-rata.
+- `sqrt(mean((populasi - mu)^2))` : menghitung akar kuadrat.
+
+**Tujuan:** `set.seed()` mengunci bilangan acak agar hasilnya bisa diulang. `rgamma()` membuat populasi buatan berisi 20.000 nilai yang menjulur ke kanan. Setelah itu dihitung rata-rata populasi (`mu`) dan simpangan baku populasi (`sigma`), yang dipakai sebagai "nilai sebenarnya".
+:::
 
 ```{r}
 #| fig-height: 3.3
@@ -82,11 +95,24 @@ hist(banyak_rata, breaks = 40, col = "#a1d99b", border = "white",
 par(mfrow = c(1, 1))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(1)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `sample(populasi, 40)` : mengambil sampel acak.
+- `replicate(10000, mean(sample(populasi, 40)))` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `mean(sample(populasi, 40))` : menghitung rata-rata.
+- `par(mfrow = c(1, 3))` : mengatur tata letak dan margin grafik.
+- `hist(...)` : membuat histogram.
+
+**Tujuan:** `sample()` mengambil satu sampel 40 orang, sedangkan `replicate()` mengulang pengambilan sampel 10.000 kali dan mencatat rata-ratanya. `par(mfrow = c(1, 3))` menaruh tiga histogram berdampingan: populasi, satu sampel, dan distribusi rata-rata sampel. Perhatikan lebar histogram ketiga yang jauh lebih sempit.
+:::
+
 Populasi dan satu sampel sama-sama menjulur kanan, tetapi **distribusi rata-rata sampel** jauh lebih sempit dan hampir berbentuk lonceng. Inilah inti pertemuan ini.
 
 ---
 
-# Distribusi Sampling Rata-rata Sampel
+## Distribusi Sampling Rata-rata Sampel
 
 Untuk sampel acak berukuran $n$ dari populasi dengan mean $\mu$ dan simpangan baku $\sigma$:
 
@@ -104,15 +130,28 @@ kable(data.frame(
 ), caption = "Teori vs simulasi untuk n = 40")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `kable(...)` : menampilkan tabel yang rapi.
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `round(c(mu, sigma / sqrt(40)), 4)` : membulatkan angka.
+- `sqrt(40)` : menghitung akar kuadrat.
+- `mean(banyak_rata)` : menghitung rata-rata.
+- `sd(banyak_rata)` : menghitung simpangan baku.
+
+**Tujuan:** `kable()` menyusun tabel pembanding. Kolom teori memakai $\mu$ dan $\sigma/\sqrt{40}$, kolom simulasi memakai rata-rata dan simpangan baku dari 10.000 rata-rata sampel. Dua kolom yang berdekatan berarti teorinya terbukti pada data ini.
+:::
+
 Hasil simulasi hampir persis sama dengan teori.
 
 ::: {.callout-note}
-## Koreksi populasi terhingga
+### Koreksi populasi terhingga
 
 Rumus $\sigma/\sqrt{n}$ mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor $\sqrt{\dfrac{N-n}{N-1}}$. Pada contoh ini $n/N = 0{,}2\%$, sehingga koreksi dapat diabaikan.
 :::
 
-## Pengaruh Ukuran Sampel
+### Pengaruh Ukuran Sampel
 
 ```{r}
 #| fig-height: 3.3
@@ -130,14 +169,29 @@ for (nn in n_list) {
 par(mfrow = c(1, 1))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(2)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `replicate(5000, mean(sample(populasi, nn)))` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `mean(sample(populasi, nn))` : menghitung rata-rata.
+- `sample(populasi, nn)` : mengambil sampel acak.
+- `hist(...)` : membuat histogram.
+- `curve(...)` : menggambar kurva dari sebuah rumus.
+- `dnorm(x, mu, sigma / sqrt(nn))` : tinggi kurva distribusi normal.
+- `abline(v = mu, lty = 2)` : menambah garis lurus bantu pada grafik.
+
+**Tujuan:** Perulangan `for` membuat simulasi untuk $n = 5, 20, 80$. `dnorm()` di dalam `curve()` menggambar kurva normal teoretis di atas histogram, dan garis putus-putus menandai $\mu$.
+:::
+
 Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma/\sqrt{n}$. Semakin besar $n$: (1) distribusi semakin sempit, dan (2) bentuknya semakin mendekati normal meskipun populasinya menjulur kanan.
 
 ---
 
-# Central Limit Theorem (CLT)
+## Central Limit Theorem (CLT)
 
 ::: {.callout-important}
-## Central Limit Theorem
+### Central Limit Theorem
 
 Jika sampel acak berukuran $n$ diambil dari populasi **sembarang bentuk** dengan mean $\mu$ dan simpangan baku $\sigma$ (terhingga), maka untuk $n$ yang cukup besar, distribusi sampling $\bar{x}$ mendekati normal:
 
@@ -146,7 +200,7 @@ $$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$
 
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial -- bukan karena data selalu normal, tetapi karena **rata-rata** dari data cenderung normal.
 
-## Demonstrasi pada Tiga Bentuk Populasi
+### Demonstrasi pada Tiga Bentuk Populasi
 
 ```{r}
 #| fig-height: 8
@@ -173,9 +227,24 @@ for (nn in ukuran) {
 par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(3)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `runif(20000, 0, 10)` : membuat data acak berdistribusi seragam.
+- `rexp(20000, rate = 0.5)` : membuat data acak berdistribusi eksponensial (menjulur ke kanan).
+- `rnorm(10000, 2, 0.8)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `hist(...)` : membuat histogram.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `mean(sample(pop_bentuk[[nama]], nn))` : menghitung rata-rata.
+- `sample(pop_bentuk[[nama]], nn)` : mengambil sampel acak.
+
+**Tujuan:** Tiga populasi berbentuk berbeda dibuat dengan `runif()` (seragam), `rexp()` (menjulur), dan dua `rnorm()` (bimodal). Baris pertama grafik menampilkan populasi asli, baris berikutnya distribusi rata-rata sampel. Amati bentuknya yang makin menyerupai lonceng saat $n$ membesar.
+:::
+
 Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling $\bar{x}$ untuk $n = 2$, $5$, dan $30$. Populasi **seragam** sudah tampak lonceng pada $n = 5$; populasi **bimodal** masih bergelombang pada $n = 2$ tetapi lonceng pada $n = 30$; populasi **menjulur kanan** membutuhkan $n$ terbesar untuk menghilangkan kemencengannya.
 
-## Seberapa Besar "Cukup Besar"?
+### Seberapa Besar "Cukup Besar"?
 
 | Bentuk populasi | Ukuran sampel yang biasanya cukup |
 |:----------------|:----------------------------------|
@@ -192,9 +261,24 @@ data.frame(n = c(2, 5, 10, 30, 100),
              round(skew(replicate(5000, mean(sample(populasi, nn)))), 3)))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `mean(x)` : menghitung rata-rata.
+- `set.seed(4)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `sapply(...)` : menjalankan fungsi pada setiap elemen, hasilnya diringkas.
+- `skew(...)` : fungsi buatan untuk mengukur kemencengan.
+- `replicate(5000, mean(sample(populasi, nn)))` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `sample(populasi, nn)` : mengambil sampel acak.
+
+**Tujuan:** Fungsi `skew()` menghitung kemencengan: nilai 0 berarti simetris. `sapply()` menjalankan simulasi untuk beberapa ukuran sampel, sehingga terlihat angka kemencengan mengecil seiring bertambahnya $n$.
+:::
+
 Kemencengan distribusi $\bar{x}$ menyusut kira-kira sebanding dengan $1/\sqrt{n}$.
 
-## Menghitung Peluang dengan CLT
+### Menghitung Peluang dengan CLT
 
 **Contoh:** Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?
 
@@ -208,17 +292,37 @@ c(SE = round(se40, 4), z = round(z_55, 3),
   Peluang_simulasi = round(mean(banyak_rata > 5.5), 4))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `sqrt(40)` : menghitung akar kuadrat.
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `round(se40, 4)` : membulatkan angka.
+- `pnorm(z_55)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `mean(banyak_rata > 5.5)` : menghitung rata-rata.
+
+**Tujuan:** `se40` adalah standard error untuk $n = 40$. Nilai 5,5 diubah menjadi skor z, lalu `1 - pnorm()` memberi peluang di sebelah kanannya. Hasil teori dibandingkan dengan proporsi dari simulasi.
+:::
+
 Perbandingan: peluang **seorang** mahasiswa (bukan rata-rata 40 orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:
 
 ```{r}
 mean(populasi > 5.5)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `mean(populasi > 5.5)` : menghitung rata-rata.
+
+**Tujuan:** `populasi > 5.5` menghasilkan `TRUE` atau `FALSE` untuk tiap individu, dan `mean()` mengubahnya menjadi proporsi. Ini peluang untuk **satu orang**, bukan untuk rata-rata 40 orang.
+:::
+
 Individu sangat bervariasi, tetapi rata-rata dari banyak individu jauh lebih stabil.
 
 ---
 
-# Distribusi Sampling Proporsi Sampel
+## Distribusi Sampling Proporsi Sampel
 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel $\hat{p} = x/n$.
 
@@ -244,13 +348,29 @@ for (nn in c(20, 60, 300)) {
 par(mfrow = c(1, 1))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `p_benar <- 0.08 # misalnya 8% mahasiswa pernah terlambat membayar UKT` : menyimpan nilai tersebut ke variabel `p_benar`.
+- `set.seed(5)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `rbinom(5000, size = nn, prob = p_benar)` : membuat data acak binomial, yaitu banyaknya "sukses".
+- `hist(...)` : membuat histogram.
+- `seq(-0.005, 0.4, by = 0.01)` : membuat deretan angka berjarak teratur.
+- `curve(...)` : menggambar kurva dari sebuah rumus.
+- `dnorm(...)` : tinggi kurva distribusi normal.
+
+**Tujuan:** `rbinom()` mensimulasikan banyaknya "ya" dari $n$ responden, lalu dibagi $n$ menjadi proporsi sampel. Kurva merah adalah pendekatan normal, yang baru cocok jika $np$ dan $n(1-p)$ cukup besar.
+:::
+
 Dengan $n = 20$ ($np = 1{,}6$), distribusi $\hat{p}$ sangat menceng dan "berbatang" -- pendekatan normal buruk. Dengan $n = 300$ ($np = 24$), pendekatan normal sangat baik.
 
 ---
 
-# Standard Error
+## Standard Error
 
-## Standard Error vs Simpangan Baku
+Standard error (SE) mengukur seberapa jauh sebuah statistik sampel biasanya meleset dari nilai populasi. Bagian ini membedakannya dari simpangan baku dan menunjukkan bagaimana SE mengecil saat sampel diperbesar.
+
+### Standard Error vs Simpangan Baku
 
 | | Simpangan baku ($s$ atau $\sigma$) | Standard error ($SE$) |
 |:--|:--|:--|
@@ -272,7 +392,22 @@ kable(t(sapply(n_besar, function(nn) {
                       round(sigma, 2), ", SE mengecil"))
 ```
 
-## Hukum Akar Kuadrat
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(6)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `kable(...)` : menampilkan tabel yang rapi.
+- `sapply(...)` : menjalankan fungsi pada setiap elemen, hasilnya diringkas.
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `sample(populasi, nn)` : mengambil sampel acak.
+- `sd(s)` : menghitung simpangan baku.
+- `mean(hasil[1, ])` : menghitung rata-rata.
+
+**Tujuan:** Untuk setiap $n$, diambil 2.000 sampel lalu dirata-ratakan SD sampel dan SE taksirannya. Bacaannya: SD menggambarkan sebaran data sehingga relatif tetap, sedangkan SE menggambarkan ketelitian rata-rata sehingga mengecil.
+:::
+
+### Hukum Akar Kuadrat
 
 Karena $SE \propto 1/\sqrt{n}$, untuk **membagi dua SE dibutuhkan sampel empat kali lipat**. Presisi semakin mahal: menambah $n$ dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.
 
@@ -286,11 +421,26 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
      labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)), 2)))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `n_seq <- 10:1000` : menyimpan nilai tersebut ke variabel `n_seq`.
+- `plot(...)` : membuat grafik.
+- `sqrt(n_seq)` : menghitung akar kuadrat.
+- `points(...)` : menambah titik pada grafik.
+- `text(...)` : menulis keterangan pada grafik.
+- `paste0(...)` : menggabungkan teks dan angka tanpa spasi.
+
+**Tujuan:** `plot(..., type = "l")` menggambar garis SE terhadap ukuran sampel. `points()` dan `text()` menandai $n = 100$ dan $n = 400$ untuk menunjukkan bahwa sampel empat kali lipat membuat SE menjadi separuh.
+:::
+
 ---
 
-# Estimasi
+## Estimasi
 
-## Point Estimate
+Estimasi adalah cara menaksir parameter populasi dari data sampel. Ada dua bentuk: taksiran berupa satu angka (*point estimate*) dan taksiran berupa rentang (*confidence interval*).
+
+### Point Estimate
 
 *Point estimate* adalah **satu angka** yang menaksir parameter.
 
@@ -303,13 +453,13 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
 
 Kelemahan point estimate: hampir pasti tidak tepat sama dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.
 
-## Confidence Interval (Selang Kepercayaan)
+### Confidence Interval (Selang Kepercayaan)
 
 Selang kepercayaan memberikan rentang nilai yang masuk akal bagi parameter:
 
 $$\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}$$
 
-### CI untuk Mean, $\sigma$ Diketahui (z)
+#### CI untuk Mean, $\sigma$ Diketahui (z)
 
 $$\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$$
 
@@ -323,7 +473,17 @@ $$\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$$
 round(qnorm(c(0.95, 0.975, 0.995)), 3)
 ```
 
-### CI untuk Mean, $\sigma$ Tidak Diketahui (t)
+::: {.callout-tip}
+## Catatan Kode
+
+- `round(qnorm(c(0.95, 0.975, 0.995)), 3)` : membulatkan angka.
+- `qnorm(c(0.95, 0.975, 0.995))` : mencari nilai z dari sebuah peluang.
+- `c(0.95, 0.975, 0.995)` : menggabungkan beberapa nilai menjadi satu deretan.
+
+**Tujuan:** `qnorm()` mencari nilai z dari sebuah peluang kumulatif. Angka 0,95, 0,975, dan 0,995 dipakai untuk tingkat kepercayaan 90%, 95%, dan 99%.
+:::
+
+#### CI untuk Mean, $\sigma$ Tidak Diketahui (t)
 
 Dalam praktik $\sigma$ hampir tidak pernah diketahui dan diganti $s$. Penggantian ini menambah ketidakpastian, sehingga nilai kritis diambil dari **distribusi t** dengan derajat bebas $df = n - 1$:
 
@@ -339,14 +499,37 @@ legend("topright", bty = "n", lwd = 2, lty = c(1, 2, 3), col = c("black", "fireb
        legend = c("Normal baku (z)", "t, df = 3", "t, df = 10"))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `curve(...)` : menggambar kurva dari sebuah rumus.
+- `dnorm(x)` : tinggi kurva distribusi normal.
+- `dt(x, df = 3)` : tinggi kurva distribusi t.
+- `legend(...)` : menambah keterangan warna atau garis.
+- `c(1, 2, 3)` : menggabungkan beberapa nilai menjadi satu deretan.
+
+**Tujuan:** `dnorm()` adalah kurva normal baku, `dt()` adalah kurva distribusi t. Dengan derajat bebas (df) kecil, ekornya lebih tebal; saat df membesar, kurva t mendekati normal.
+:::
+
 ```{r}
 data.frame(df = c(4, 9, 29, 99, Inf),
            t_kritis_95 = round(qt(0.975, df = c(4, 9, 29, 99, Inf)), 3))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `c(4, 9, 29, 99, Inf)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `round(...)` : membulatkan angka.
+- `qt(0.975, df = c(4, 9, 29, 99, Inf))` : nilai kritis distribusi t.
+
+**Tujuan:** `qt()` mencari nilai kritis t untuk beberapa derajat bebas. `df = Inf` setara dengan distribusi normal.
+:::
+
 Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang lebih lebar, "hukuman" karena menaksir $\sigma$). Saat $n$ membesar, distribusi t mendekati normal. Distribusi t dibahas lebih dalam pada Pertemuan 11.
 
-### Contoh Perhitungan
+#### Contoh Perhitungan
 
 Satu sampel 40 mahasiswa (`satu_sampel`) dipakai untuk menaksir rata-rata waktu layar seluruh mahasiswa.
 
@@ -361,13 +544,34 @@ c(n = n1, x_bar = round(xbar, 3), s = round(s, 3), SE = round(se_hat, 3),
   Bawah = round(xbar - moe, 3), Atas = round(xbar + moe, 3))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `length(satu_sampel)` : menghitung banyaknya data.
+- `mean(satu_sampel)` : menghitung rata-rata.
+- `sd(satu_sampel)` : menghitung simpangan baku.
+- `qt(0.975, df = n1 - 1)` : nilai kritis distribusi t.
+- `sqrt(n1)` : menghitung akar kuadrat.
+- `moe <- t_krit * se_hat` : menyimpan nilai tersebut ke variabel `moe`.
+
+**Tujuan:** Urutan hitungnya: ukuran sampel, rata-rata, simpangan baku, nilai kritis t, standard error, lalu *margin of error* (`moe`). Batas selang adalah rata-rata dikurangi dan ditambah `moe`.
+:::
+
 ```{r}
 t.test(satu_sampel, conf.level = 0.95)$conf.int   # fungsi bawaan R, hasil sama
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `t.test(satu_sampel, conf.level = 0.95)` : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.
+
+**Tujuan:** `t.test()` menghitung selang yang sama secara otomatis. `$conf.int` mengambil bagian selang kepercayaannya saja.
+:::
+
 **Laporan:** "Rata-rata waktu layar mahasiswa diperkirakan `r round(xbar, 2)` jam per hari, dengan selang kepercayaan 95% antara `r round(xbar - moe, 2)` dan `r round(xbar + moe, 2)` jam (n = 40)."
 
-### CI untuk Proporsi
+#### CI untuk Proporsi
 
 $$\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \qquad \text{syarat: } n\hat{p} \geq 10 \text{ dan } n(1-\hat{p}) \geq 10$$
 
@@ -381,9 +585,22 @@ c(p_hat = p_hat, SE = round(se_p, 4), MoE = round(moe_p, 4),
 c(n_p = n_resp * p_hat, n_1_min_p = n_resp * (1 - p_hat))   # syarat terpenuhi
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `x_ya <- 138` : menyimpan nilai tersebut ke variabel `x_ya`.
+- `p_hat <- x_ya / n_resp` : menyimpan nilai tersebut ke variabel `p_hat`.
+- `sqrt(p_hat * (1 - p_hat) / n_resp)` : menghitung akar kuadrat.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `round(se_p, 4)` : membulatkan angka.
+
+**Tujuan:** `p_hat` adalah proporsi sampel. SE proporsi dan *margin of error* dihitung dari rumusnya. Baris terakhir memeriksa syarat pendekatan normal, yaitu banyaknya "ya" dan "tidak" sama-sama cukup besar.
+:::
+
 "Sekitar 34,5% responden memakai QRIS setiap hari, margin of error $\pm$ `r round(moe_p * 100, 1)` poin persentase (kepercayaan 95%)" -- format inilah yang sering dikutip media dari hasil survei.
 
-## Menafsirkan Selang Kepercayaan dengan Benar
+### Menafsirkan Selang Kepercayaan dengan Benar
 
 Kepercayaan 95% adalah sifat **prosedurnya**, bukan satu selang tertentu: jika pengambilan sampel dan perhitungan selang diulang berkali-kali, sekitar 95% selang yang dihasilkan akan memuat $\mu$.
 
@@ -405,6 +622,21 @@ segments(selang[, "bawah"], 1:B, selang[, "atas"], 1:B,
 abline(v = mu, col = "#4C72B0", lwd = 2)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(7)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `B <- 100` : menyimpan nilai tersebut ke variabel `B`.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `sample(populasi, 40)` : mengambil sampel acak.
+- `mean(s_i)` : menghitung rata-rata.
+- `qt(0.975, 39)` : nilai kritis distribusi t.
+- `sd(s_i)` : menghitung simpangan baku.
+- `memuat <- selang[, "bawah"] <= mu & selang[, "atas"] >= mu` : menyimpan nilai tersebut ke variabel `memuat`.
+
+**Tujuan:** Simulasi ini membuat 100 selang kepercayaan dari 100 sampel berbeda. `segments()` menggambar tiap selang, merah jika tidak memuat $\mu$. Arti "95%" adalah sifat metodenya dalam jangka panjang, bukan peluang untuk satu selang tertentu.
+:::
+
 Garis merah adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu apakah selang *kita* termasuk yang merah -- tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.
 
 | Tafsiran | Benar/Salah |
@@ -415,7 +647,7 @@ Garis merah adalah selang yang **gagal** memuat $\mu$. Kita tidak pernah tahu ap
 | "95% mahasiswa memiliki waktu layar antara 4,2 dan 5,7 jam." | **Salah** -- CI adalah tentang rata-rata, bukan individu |
 | "95% rata-rata sampel lain akan jatuh di selang ini." | **Salah** |
 
-## Faktor yang Memengaruhi Lebar Selang
+### Faktor yang Memengaruhi Lebar Selang
 
 | Faktor | Jika dinaikkan | Lebar selang |
 |:-------|:---------------|:-------------|
@@ -431,9 +663,22 @@ dimnames(tabel_lebar) <- list(c("n = 20", "n = 80", "n = 320"), c("90%", "95%", 
 kable(tabel_lebar, caption = "Lebar CI (s = 3) menurut ukuran sampel dan tingkat kepercayaan")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `qt(1 - (1 - conf) / 2, n - 1)` : nilai kritis distribusi t.
+- `sqrt(n)` : menghitung akar kuadrat.
+- `outer(...)` : menghitung semua kombinasi dua deretan nilai.
+- `lebar(n, s = 3, conf = cf)` : fungsi buatan untuk menghitung lebar selang.
+- `kable(...)` : menampilkan tabel yang rapi.
+
+**Tujuan:** Fungsi `lebar()` menghitung lebar selang. `outer()` mencoba semua kombinasi ukuran sampel dan tingkat kepercayaan. Selang makin lebar jika kepercayaan dinaikkan, dan makin sempit jika sampel diperbesar.
+:::
+
 ---
 
-# Menentukan Ukuran Sampel
+## Menentukan Ukuran Sampel
 
 Sebelum survei, peneliti biasanya menetapkan margin of error ($E$) yang diinginkan lalu menghitung $n$ minimum (**selalu dibulatkan ke atas**).
 
@@ -449,23 +694,45 @@ n_prop <- function(E, p = 0.5, conf = 0.95) ceiling(qnorm(1 - (1 - conf) / 2)^2 
 n_mean(sigma = 3.5, E = 0.5)    # menaksir rata-rata waktu layar +- 0,5 jam
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `ceiling(...)` : membulatkan ke atas.
+- `qnorm(1 - (1 - conf) / 2)` : mencari nilai z dari sebuah peluang.
+- `n_mean(sigma = 3.5, E = 0.5)` : fungsi buatan: sampel minimum untuk menaksir rata-rata.
+
+**Tujuan:** Dua fungsi buatan: `n_mean()` untuk menaksir rata-rata dan `n_prop()` untuk menaksir proporsi. `ceiling()` membulatkan ke atas karena jumlah sampel harus bilangan utuh. `p = 0.5` dipakai sebagai pilihan paling aman.
+:::
+
 ```{r}
 kable(data.frame(MoE = c("5%", "3%", "2%", "1%"),
                  n_minimum = sapply(c(0.05, 0.03, 0.02, 0.01), n_prop)),
       caption = "Ukuran sampel survei proporsi (p = 0,5; kepercayaan 95%)")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `kable(...)` : menampilkan tabel yang rapi.
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `c("5%", "3%", "2%", "1%")` : menggabungkan beberapa nilai menjadi satu deretan.
+- `sapply(c(0.05, 0.03, 0.02, 0.01), n_prop)` : menjalankan fungsi pada setiap elemen, hasilnya diringkas.
+
+**Tujuan:** `sapply()` menghitung ukuran sampel minimum untuk empat target *margin of error*. Makin kecil galat yang diinginkan, makin cepat kebutuhan sampel bertambah.
+:::
+
 Survei nasional dengan margin of error sekitar $\pm$ 3% memerlukan sekitar 1.000--1.100 responden, **berapa pun ukuran populasinya** (asalkan populasi jauh lebih besar dari sampel). Memperkecil margin of error dari 2% ke 1% memerlukan sampel empat kali lipat.
 
 ::: {.callout-warning}
-## Ukuran sampel tidak menyembuhkan bias
+### Ukuran sampel tidak menyembuhkan bias
 
 Rumus di atas hanya mengendalikan galat acak. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.
 :::
 
 ---
 
-# Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
+## Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
 
 **Konteks:** Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM pengguna. Survei acak sederhana terhadap 250 UMKM dari daftar resmi menghasilkan data berikut.
 
@@ -479,7 +746,20 @@ c(Jumlah_pengguna = sum(terima_qris))
 summary(nilai_trx)
 ```
 
-## Langkah 1: Estimasi Proporsi
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(2026)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `n_umkm <- 250` : menyimpan nilai tersebut ke variabel `n_umkm`.
+- `rbinom(n_umkm, 1, 0.62)` : membuat data acak binomial, yaitu banyaknya "sukses".
+- `rlnorm(...)` : membuat data acak log-normal (menjulur ke kanan).
+- `sum(terima_qris)` : menjumlahkan nilai.
+- `summary(nilai_trx)` : menampilkan ringkasan hasil.
+
+**Tujuan:** Data survei buatan: `rbinom()` menentukan UMKM mana yang menerima QRIS (1 = ya), dan `rlnorm()` membuat nilai transaksi yang menjulur ke kanan.
+:::
+
+### Langkah 1: Estimasi Proporsi
 
 ```{r}
 p_hat_u <- mean(terima_qris)
@@ -490,7 +770,19 @@ c(n_p = n_umkm * p_hat_u, n_1mp = n_umkm * (1 - p_hat_u))   # cek syarat
 round(c(p_hat = p_hat_u, SE = se_u, Bawah = ci_u[1], Atas = ci_u[2]), 4)
 ```
 
-## Langkah 2: Estimasi Rata-rata Nilai Transaksi
+::: {.callout-tip}
+## Catatan Kode
+
+- `mean(terima_qris)` : menghitung rata-rata.
+- `sqrt(p_hat_u * (1 - p_hat_u) / n_umkm)` : menghitung akar kuadrat.
+- `c(-1, 1)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+- `round(...)` : membulatkan angka.
+
+**Tujuan:** Proporsi pengguna QRIS ditaksir beserta selang 95%. `c(-1, 1) * ...` adalah cara singkat menghitung batas bawah dan atas sekaligus.
+:::
+
+### Langkah 2: Estimasi Rata-rata Nilai Transaksi
 
 ```{r}
 #| fig-height: 3.8
@@ -499,13 +791,34 @@ hist(nilai_trx / 1000, breaks = 25, col = "#4C72B0", border = "white",
      ylab = "Jumlah UMKM")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `hist(...)` : membuat histogram.
+
+**Tujuan:** Histogram nilai transaksi (dalam ribuan rupiah) untuk melihat bentuk datanya sebelum membuat taksiran.
+:::
+
 ```{r}
 ci_trx <- t.test(nilai_trx)$conf.int
 round(c(n = length(nilai_trx), Mean = mean(nilai_trx), Median = median(nilai_trx),
         SE = sd(nilai_trx) / sqrt(length(nilai_trx)), Bawah = ci_trx[1], Atas = ci_trx[2]))
 ```
 
-## Langkah 3: Apakah CLT Dapat Diandalkan di Sini?
+::: {.callout-tip}
+## Catatan Kode
+
+- `t.test(nilai_trx)` : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.
+- `length(nilai_trx)` : menghitung banyaknya data.
+- `mean(nilai_trx)` : menghitung rata-rata.
+- `median(nilai_trx)` : mencari nilai tengah.
+- `sd(nilai_trx)` : menghitung simpangan baku.
+- `sqrt(length(nilai_trx))` : menghitung akar kuadrat.
+
+**Tujuan:** `t.test()` memberi selang kepercayaan rata-rata transaksi. Median ikut ditampilkan karena pada data menjulur, rata-rata tertarik oleh nilai yang besar.
+:::
+
+### Langkah 3: Apakah CLT Dapat Diandalkan di Sini?
 
 Datanya **menjulur kanan**. Kita periksa dengan *bootstrap*: mengambil ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru distribusi sampling $\bar{x}$.
 
@@ -519,13 +832,38 @@ curve(dnorm(x, mean(nilai_trx) / 1000, sd(nilai_trx) / sqrt(length(nilai_trx)) /
       add = TRUE, col = "firebrick", lwd = 2)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(11)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `mean(sample(nilai_trx, replace = TRUE))` : menghitung rata-rata.
+- `sample(nilai_trx, replace = TRUE)` : mengambil sampel acak.
+- `hist(...)` : membuat histogram.
+- `curve(...)` : menggambar kurva dari sebuah rumus.
+- `dnorm(...)` : tinggi kurva distribusi normal.
+- `sd(nilai_trx)` : menghitung simpangan baku.
+
+**Tujuan:** *Bootstrap* mengambil sampel ulang dari data sendiri dengan pengembalian (`replace = TRUE`) sebanyak 5.000 kali. Jika histogramnya mendekati kurva normal merah, penggunaan CLT dapat diterima.
+:::
+
 ```{r}
 round(quantile(boot_mean, c(0.025, 0.975)))   # selang bootstrap persentil 95%
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `round(quantile(boot_mean, c(0.025, 0.975)))` : membulatkan angka.
+- `quantile(boot_mean, c(0.025, 0.975))` : mencari persentil data.
+- `c(0.025, 0.975)` : menggabungkan beberapa nilai menjadi satu deretan.
+
+**Tujuan:** `quantile()` mengambil persentil 2,5% dan 97,5% dari rata-rata bootstrap sebagai selang 95% tanpa asumsi normal.
+:::
+
 Distribusi *bootstrap* $\bar{x}$ hampir berbentuk lonceng dan selang *bootstrap* hampir sama dengan selang t. Dengan $n = 165$ pengguna, CLT bekerja baik meskipun data individunya menceng.
 
-## Langkah 4: Merencanakan Survei Lanjutan
+### Langkah 4: Merencanakan Survei Lanjutan
 
 Dinas ingin survei tahun depan menghasilkan margin of error proporsi $\pm$ 3% dan rata-rata transaksi $\pm$ Rp 30.000 (kepercayaan 95%).
 
@@ -534,7 +872,18 @@ c(n_untuk_proporsi = n_prop(E = 0.03, p = p_hat_u),
   n_pengguna_untuk_mean = n_mean(sigma = sd(nilai_trx), E = 30000))
 ```
 
-## Pertanyaan Diskusi dan Jawaban
+::: {.callout-tip}
+## Catatan Kode
+
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `n_prop(E = 0.03, p = p_hat_u)` : fungsi buatan: sampel minimum untuk menaksir proporsi.
+- `n_mean(sigma = sd(nilai_trx), E = 30000)` : fungsi buatan: sampel minimum untuk menaksir rata-rata.
+- `sd(nilai_trx)` : menghitung simpangan baku.
+
+**Tujuan:** Fungsi dari bagian ukuran sampel dipakai kembali untuk merencanakan survei lanjutan, memakai hasil survei sekarang sebagai perkiraan awal.
+:::
+
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Bagaimana melaporkan hasil proporsi?**
 
@@ -554,9 +903,9 @@ Kita sudah memiliki taksiran $\hat{p} \approx$ `r round(p_hat_u, 2)` dari survei
 
 ---
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama: Berat Kemasan Kopi Bubuk
+### Latihan Utama: Berat Kemasan Kopi Bubuk
 
 **Konteks:** Mesin pengisi kopi bubuk dirancang mengisi kemasan dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian $\sigma = 6$ gram. Petugas QC mengambil sampel acak 36 kemasan.
 
@@ -566,42 +915,97 @@ berat <- round(rnorm(36, mean = 248.5, sd = 6), 1)
 summary(berat)
 ```
 
-### Tugas 1: Hitung SE dan jelaskan maknanya
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(99)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `round(rnorm(36, mean = 248.5, sd = 6), 1)` : membulatkan angka.
+- `rnorm(36, mean = 248.5, sd = 6)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `summary(berat)` : menampilkan ringkasan hasil.
+
+**Tujuan:** Membuat data latihan 36 berat kemasan. `summary()` menampilkan minimum, kuartil, median, rata-rata, dan maksimum.
+:::
+
+#### Tugas 1: Hitung SE dan jelaskan maknanya
 
 ```{r}
 sigma_k <- 6; n_k <- length(berat)
 sigma_k / sqrt(n_k)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `sigma_k <- 6` : menyimpan nilai tersebut ke variabel `sigma_k`.
+- `length(berat)` : menghitung banyaknya data.
+- `sqrt(n_k)` : menghitung akar kuadrat.
+
+**Tujuan:** Standard error dengan $\sigma$ diketahui: $\sigma/\sqrt{n}$.
+:::
+
 **Jawaban:** SE = $6/6 = 1$ gram. Rata-rata dari 36 kemasan biasanya meleset sekitar 1 gram dari rata-rata sebenarnya -- jauh lebih kecil daripada variasi berat antarkemasan (6 gram).
 
-### Tugas 2: Jika mesin bekerja benar ($\mu = 250$), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?
+#### Tugas 2: Jika mesin bekerja benar ($\mu = 250$), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?
 
 ```{r}
 pnorm(248, mean = 250, sd = sigma_k / sqrt(n_k))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `pnorm(...)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `sqrt(n_k)` : menghitung akar kuadrat.
+
+**Tujuan:** `pnorm()` menghitung peluang di sebelah kiri 248 pada distribusi rata-rata sampel (simpangan bakunya adalah SE, bukan $\sigma$).
+:::
+
 **Jawaban:** $z = (248 - 250)/1 = -2$, sehingga peluangnya sekitar `r round(pnorm(-2), 4)`. Kejadian ini jarang jika mesin bekerja benar -- gagasan yang menjadi dasar uji hipotesis di Pertemuan 10.
 
-### Tugas 3: Hitung CI 95% untuk rata-rata berat ($\sigma$ diketahui)
+#### Tugas 3: Hitung CI 95% untuk rata-rata berat ($\sigma$ diketahui)
 
 ```{r}
 ci_z <- mean(berat) + c(-1, 1) * qnorm(0.975) * sigma_k / sqrt(n_k)
 round(c(x_bar = mean(berat), Bawah = ci_z[1], Atas = ci_z[2]), 2)
 ```
 
-### Tugas 4: Hitung CI 95% jika $\sigma$ dianggap tidak diketahui (t)
+::: {.callout-tip}
+## Catatan Kode
+
+- `mean(berat)` : menghitung rata-rata.
+- `c(-1, 1)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+- `sqrt(n_k)` : menghitung akar kuadrat.
+- `round(...)` : membulatkan angka.
+
+**Tujuan:** Selang kepercayaan 95% dengan nilai z, karena $\sigma$ dianggap diketahui.
+:::
+
+#### Tugas 4: Hitung CI 95% jika $\sigma$ dianggap tidak diketahui (t)
 
 ```{r}
 round(t.test(berat)$conf.int, 2)
 round(c(s = sd(berat), t_kritis = qt(0.975, 35), z_kritis = qnorm(0.975)), 3)
 ```
 
-### Tugas 5: Tafsirkan hasilnya
+::: {.callout-tip}
+## Catatan Kode
+
+- `round(t.test(berat)$conf.int, 2)` : membulatkan angka.
+- `t.test(berat)` : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `sd(berat)` : menghitung simpangan baku.
+- `qt(0.975, 35)` : nilai kritis distribusi t.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+
+**Tujuan:** Selang dengan distribusi t, memakai simpangan baku sampel. Nilai kritis t dan z ditampilkan untuk dibandingkan.
+:::
+
+#### Tugas 5: Tafsirkan hasilnya
 
 **Jawaban:** Selang z dan selang t sangat mirip karena $n = 36$ cukup besar (t kritis hanya sedikit di atas 1,96) dan $s$ dekat dengan $\sigma$. Jika nilai 250 tidak berada di dalam selang, data memberi indikasi bahwa rata-rata pengisian mesin berbeda dari target -- yang dapat dikonfirmasi dengan uji hipotesis. Hasil sampel ini: 250 berada di luar selang z.
 
-### Tugas 6 (Tantangan): Ukuran sampel
+#### Tugas 6 (Tantangan): Ukuran sampel
 
 Berapa kemasan yang harus diambil agar margin of error CI 95% hanya $\pm$ 1 gram? Dan $\pm$ 0,5 gram?
 
@@ -609,9 +1013,18 @@ Berapa kemasan yang harus diambil agar margin of error CI 95% hanya $\pm$ 1 gram
 c(MoE_1 = n_mean(sigma = 6, E = 1), MoE_0.5 = n_mean(sigma = 6, E = 0.5))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `n_mean(sigma = 6, E = 1)` : fungsi buatan: sampel minimum untuk menaksir rata-rata.
+
+**Tujuan:** Menghitung sampel minimum untuk dua target galat. Perhatikan pengaruhnya saat galat diperkecil menjadi separuh.
+:::
+
 **Jawaban:** 139 kemasan untuk $\pm$ 1 gram dan 554 kemasan untuk $\pm$ 0,5 gram -- membagi dua margin of error membutuhkan sampel empat kali lipat.
 
-## Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -624,6 +1037,14 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 1 - pnorm(9, mean = 8, sd = 0.75)    # z = 1.33 -> sekitar 0.0912
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `pnorm(9, mean = 8, sd = 0.75)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+
+**Tujuan:** Kunci jawaban ini tidak dijalankan (`eval: false`). SE dihitung, lalu peluang di sebelah kanan 9 diperoleh dengan `1 - pnorm()`.
+:::
+
 **Soal B.** Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan margin of error-nya.
 
 ```{r}
@@ -633,6 +1054,17 @@ p <- 0.54; n <- 1200
 moe <- qnorm(0.975) * sqrt(p * (1 - p) / n)   # 0.0282 -> +- 2.8 poin persentase
 p + c(-1, 1) * moe                            # 0.512 sampai 0.568
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `p <- 0.54` : menyimpan nilai tersebut ke variabel `p`.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+- `sqrt(p * (1 - p) / n)` : menghitung akar kuadrat.
+- `c(-1, 1)` : menggabungkan beberapa nilai menjadi satu deretan.
+
+**Tujuan:** Menghitung *margin of error* dan selang kepercayaan untuk proporsi 54% dari 1.200 responden.
+:::
 
 **Soal C.** Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan `t.test()`.
 
@@ -645,6 +1077,19 @@ mean(ph) + c(-1, 1) * qt(0.975, 9) * sd(ph) / sqrt(10)   # 6.885 sampai 7.195
 t.test(ph)$conf.int
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `mean(ph)` : menghitung rata-rata.
+- `qt(0.975, 9)` : nilai kritis distribusi t.
+- `sd(ph)` : menghitung simpangan baku.
+- `sqrt(10)` : menghitung akar kuadrat.
+- `t.test(ph)` : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.
+
+**Tujuan:** Selang t dihitung dua cara, manual dan dengan `t.test()`, yang seharusnya memberi hasil sama.
+:::
+
 **Soal D.** Sebuah media menulis: "Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tingkat kepuasan antara 62% dan 68%." Perbaiki tafsiran ini.
 
 ```{r}
@@ -655,9 +1100,15 @@ t.test(ph)$conf.int
 # bukan rentang nilai individu.
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+**Tujuan:** Bagian ini hanya berisi komentar: penjelasan cara menafsirkan selang kepercayaan yang benar.
+:::
+
 ---
 
-# Kesalahan Umum dalam Sampling Distribution dan Estimasi
+## Kesalahan Umum dalam Sampling Distribution dan Estimasi
 
 1. **Menyamakan distribusi sampel dengan distribusi sampling** -- yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.
 2. **Mengira CLT membuat data menjadi normal** -- CLT berbicara tentang distribusi rata-rata, bukan data individu.
@@ -673,7 +1124,7 @@ t.test(ph)$conf.int
 
 ---
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
 |:-------|:---------|
@@ -693,7 +1144,7 @@ t.test(ph)$conf.int
 
 ---
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 | Istilah | Definisi Singkat |
 |:--------|:-----------------|
@@ -714,7 +1165,7 @@ t.test(ph)$conf.int
 
 ---
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. Distribusi sampling menggambarkan bagaimana sebuah statistik bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika inferensial.
 2. $\bar{x}$ dan $\hat{p}$ adalah penaksir tak bias dengan SE masing-masing $\sigma/\sqrt{n}$ dan $\sqrt{p(1-p)/n}$.
@@ -727,7 +1178,7 @@ t.test(ph)$conf.int
 
 ---
 
-# Referensi Pendukung
+## Referensi Pendukung
 
 Materi ini merangkum topik distribusi sampling dan estimasi (*sampling distributions and confidence intervals*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 

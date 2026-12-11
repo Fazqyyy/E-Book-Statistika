@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../references/referensi.html" rel="next">
+<link href="../chapters/bab-4.html" rel="next">
 <link href="../chapters/bab-2.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -208,6 +208,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-3.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji z dan Uji t</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -402,6 +408,7 @@ window.Quarto = {
 </section>
 <section id="memilih-uji-yang-tepat" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="memilih-uji-yang-tepat"><span class="header-section-number">3.2</span> Memilih Uji yang Tepat</h2>
+<p>Sebelum menghitung apa pun, tentukan dulu desain datanya: berapa kelompok, apakah berpasangan, dan apakah <span class="math inline">\(\sigma\)</span> diketahui.</p>
 <section id="pertanyaan-kunci" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="pertanyaan-kunci"><span class="header-section-number">3.2.1</span> Pertanyaan Kunci</h3>
 <table class="caption-top table">
@@ -487,6 +494,7 @@ window.Quarto = {
 </section>
 <section id="uji-z" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="uji-z"><span class="header-section-number">3.3</span> Uji z</h2>
+<p>Uji z dipakai ketika simpangan baku populasi diketahui, atau sebagai pendekatan pada sampel yang sangat besar.</p>
 <section id="uji-z-satu-sampel-ringkasan" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="uji-z-satu-sampel-ringkasan"><span class="header-section-number">3.3.1</span> Uji z Satu Sampel (Ringkasan)</h3>
 <p><span class="math display">\[z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\]</span></p>
@@ -504,6 +512,29 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>   x_bar        z  p_value 
 245.9639  -4.0361   0.0001 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>match.arg(arah)</code> : memastikan pilihan yang dimasukkan valid.</li>
+<li><code>mean(x)</code> : menghitung rata-rata.</li>
+<li><code>switch(...)</code> : memilih rumus sesuai pilihan yang diberikan.</li>
+<li><code>pnorm(-abs(z))</code> : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.</li>
+<li><code>set.seed(111)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>rnorm(36, 247.8, 6)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>uji_z1(berat, mu0 = 250, sigma = 6)</code> : fungsi buatan untuk uji z satu sampel.</li>
+</ul>
+<p><strong>Tujuan:</strong> Fungsi <code>uji_z1()</code> menghitung rata-rata, z, dan p-value untuk satu sampel. <code>pnorm(-abs(z))</code> adalah luas satu ekor, dikali dua untuk uji dua arah.</p>
 </div>
 </div>
 </section>
@@ -531,11 +562,50 @@ window.Quarto = {
      215654.3      204398.4 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>sd(x1)</code> : menghitung simpangan baku.</li>
+<li><code>mean(x1)</code> : menghitung rata-rata.</li>
+<li><code>qnorm(1 - (1 - conf) / 2)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>pnorm(-abs(z))</code> : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.</li>
+<li><code>set.seed(112)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>rlnorm(420, log(185000), 0.5)</code> : membuat data acak log-normal (menjulur ke kanan).</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>uji_z2()</code> membandingkan dua rata-rata: SE gabungan, z, p-value, dan selang kepercayaan selisih. Datanya nilai belanja buatan yang menjulur ke kanan.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">uji_z2</span>(bandung, surabaya), <span class="dv">4</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   selisih         SE          z    p_value   CI_bawah    CI_atas 
 11255.8647  8376.6077     1.3437     0.1790 -5161.9848 27673.7141 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(uji_z2(bandung, surabaya), 4)</code> : membulatkan angka.</li>
+<li><code>uji_z2(bandung, surabaya)</code> : fungsi buatan untuk uji z dua sampel.</li>
+</ul>
+<p><strong>Tujuan:</strong> Menjalankan uji. Baca <code>selisih</code> sebagai besar perbedaan, lalu <code>p_value</code> dan batas selang (apakah memuat nol).</p>
 </div>
 </div>
 <p><strong>Kesimpulan:</strong> selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p-value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin <span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span> mendekati normal karena kedua sampel besar.</p>
@@ -557,6 +627,26 @@ window.Quarto = {
 3  10                  2.228              0.0784
 4  30                  2.042              0.0593
 5 100                  1.984              0.0528</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>c(2, 5, 10, 30, 100)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>round(qt(0.975, df_list), 3)</code> : membulatkan angka.</li>
+<li><code>qt(0.975, df_list)</code> : nilai kritis distribusi t.</li>
+<li><code>pt(-1.96, df_list)</code> : peluang kumulatif distribusi t.</li>
+</ul>
+<p><strong>Tujuan:</strong> Membandingkan nilai kritis t dan peluang <span class="math inline">\(|T| &gt; 1{,}96\)</span> untuk beberapa df, untuk menunjukkan risiko memakai 1,96 pada sampel kecil.</p>
 </div>
 </div>
 <p>Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya <span class="math inline">\(df = 5\)</span>), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.</p>
@@ -641,6 +731,27 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(113)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>rnorm(30, 50, 10)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>rexp(30, 0.1)</code> : membuat data acak berdistribusi eksponensial (menjulur ke kanan).</li>
+<li><code>par(mfrow = c(1, 3))</code> : mengatur tata letak dan margin grafik.</li>
+<li><code>qqnorm(...)</code> : membuat QQ-plot untuk memeriksa normalitas.</li>
+<li><code>qqline(d[[1]], col = "firebrick", lwd = 2)</code> : menambah garis acuan pada QQ-plot.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>qqnorm()</code> menggambar titik data terhadap kuantil normal, <code>qqline()</code> menambah garis acuan. Tiga contoh: normal, menjulur kanan, dan berpencilan.</p>
+</div>
+</div>
 <p>Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.</p>
 <hr>
 </section>
@@ -656,6 +767,26 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>     n   Mean     SD 
 18.000 25.722  3.094 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>length(tiket)</code> : menghitung banyaknya data.</li>
+<li><code>mean(tiket)</code> : menghitung rata-rata.</li>
+<li><code>sd(tiket)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> Memasukkan 18 waktu penyelesaian tiket dengan <code>c()</code>, lalu meringkasnya.</p>
 </div>
 </div>
 <section id="langkah-12-hipotesis-dan-asumsi" class="level3" data-number="3.5.1">
@@ -674,6 +805,26 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>par(mfrow = c(1, 2))</code> : mengatur tata letak dan margin grafik.</li>
+<li><code>c(1, 2)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>qqnorm(tiket, pch = 16, col = "#4C72B0")</code> : membuat QQ-plot untuk memeriksa normalitas.</li>
+<li><code>qqline(tiket, col = "firebrick", lwd = 2)</code> : menambah garis acuan pada QQ-plot.</li>
+</ul>
+<p><strong>Tujuan:</strong> Pemeriksaan asumsi normalitas lewat histogram dan QQ-plot.</p>
+</div>
+</div>
 <p>Dengan <span class="math inline">\(n = 18\)</span>, data tampak kira-kira simetris dan titik QQ-plot mengikuti garis tanpa outlier – asumsi normalitas cukup terpenuhi.</p>
 </section>
 <section id="langkah-3-perhitungan-manual" class="level3" data-number="3.5.2">
@@ -687,6 +838,27 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>       t       df t_kritis  p_value 
   2.3618  17.0000   1.7396   0.0152 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>mean(tiket)</code> : menghitung rata-rata.</li>
+<li><code>sd(tiket)</code> : menghitung simpangan baku.</li>
+<li><code>sqrt(n_t)</code> : menghitung akar kuadrat.</li>
+<li><code>df_t &lt;- n_t - 1</code> : menyimpan nilai tersebut ke variabel <code>df_t</code>.</li>
+<li><code>qt(0.95, df_t)</code> : nilai kritis distribusi t.</li>
+<li><code>pt(t_hit, df_t)</code> : peluang kumulatif distribusi t.</li>
+</ul>
+<p><strong>Tujuan:</strong> Hitungan manual: statistik t, derajat bebas <span class="math inline">\(n - 1\)</span>, nilai kritis, dan p-value satu arah kanan.</p>
 </div>
 </div>
 </section>
@@ -708,6 +880,22 @@ mean of x
  25.72222 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>mu = 24</code> adalah nilai pada <span class="math inline">\(H_0\)</span>, dan <code>alternative = "greater"</code> menyatakan arah uji.</p>
+</div>
+</div>
 <p>Perhatikan bahwa uji satu arah menghasilkan selang kepercayaan <strong>satu sisi</strong> (batas bawah saja, batas atas <code>Inf</code>). Untuk melaporkan rentang rata-rata, gunakan selang dua sisi:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(tiket)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -715,6 +903,23 @@ mean of x
 <pre><code>[1] 24.18 27.26
 attr(,"conf.level")
 [1] 0.95</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(t.test(tiket)$conf.int, 2)</code> : membulatkan angka.</li>
+<li><code>t.test(tiket)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang kepercayaan dua sisi, untuk melaporkan rentang rata-rata.</p>
 </div>
 </div>
 </section>
@@ -822,6 +1027,29 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(114)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>rnorm(28, mean = 74, sd = 14)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>mean(x)</code> : menghitung rata-rata.</li>
+<li><code>sd(x)</code> : menghitung simpangan baku.</li>
+<li><code>median(x)</code> : mencari nilai tengah.</li>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+<li><code>rbind(...)</code> : menumpuk hasil sebagai baris tabel.</li>
+</ul>
+<p><strong>Tujuan:</strong> Membuat data dua desain, lalu fungsi <code>ringkas()</code> menghitung statistik deskriptif keduanya.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">list</span>(<span class="st">"A (lama)"</span> <span class="ot">=</span> desain_A, <span class="st">"B (baru)"</span> <span class="ot">=</span> desain_B), <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#fdae6b"</span>, <span class="st">"#9ecae1"</span>),</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">las =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"Waktu checkout (detik)"</span>, <span class="at">main =</span> <span class="st">"Uji A/B Desain Checkout"</span>)</span>
@@ -833,6 +1061,24 @@ attr(,"conf.level")
 <p><img src="bab-3_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>boxplot(...)</code> : membuat diagram kotak untuk membandingkan sebaran.</li>
+<li><code>c("#fdae6b", "#9ecae1")</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>stripchart(...)</code> : menampilkan titik data per kelompok.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>boxplot()</code> membandingkan sebaran, <code>stripchart()</code> menumpangkan titik data asli. <code>jitter</code> menggeser titik sedikit agar tidak bertumpuk.</p>
 </div>
 </div>
 <p><strong>Hipotesis:</strong> <span class="math inline">\(H_0: \mu_A = \mu_B\)</span> (tidak ada perbedaan); <span class="math inline">\(H_1: \mu_A \neq \mu_B\)</span>; <span class="math inline">\(\alpha = 0{,}05\)</span>. (Uji dua arah dipilih karena desain baru bisa saja justru lebih lambat.)</p>
@@ -849,6 +1095,27 @@ attr(,"conf.level")
 <div class="cell-output cell-output-stdout">
 <pre><code> selisih       SE        t       df  p_value 
  7.67100  3.42500  2.24010 45.78000  0.02999 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>var(desain_A)</code> : menghitung varians.</li>
+<li><code>sqrt(v1 / n1 + v2 / n2)</code> : menghitung akar kuadrat.</li>
+<li><code>mean(desain_A)</code> : menghitung rata-rata.</li>
+<li><code>signif(2 * pt(-abs(t_w), df_w), 4)</code> : membulatkan ke sejumlah angka penting.</li>
+<li><code>pt(-abs(t_w), df_w)</code> : peluang kumulatif distribusi t.</li>
+<li><code>abs(t_w)</code> : mengambil nilai mutlak.</li>
+</ul>
+<p><strong>Tujuan:</strong> Rumus Welch dihitung manual. SE memakai varians masing-masing kelompok, dan df dihitung dengan rumus Welch-Satterthwaite sehingga bisa berupa desimal.</p>
 </div>
 </div>
 </section>
@@ -870,10 +1137,42 @@ mean of x mean of y
  73.49643  65.82500 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(desain_A, desain_B)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>t.test()</code> secara bawaan menjalankan uji Welch.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(desain_A, desain_B, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value     <span class="co"># pooled, sebagai pembanding</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.02504345</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(desain_A, desain_B, var.equal = TRUE)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>var.equal = TRUE</code> menjalankan uji <em>pooled</em> yang mengasumsikan varians sama.</p>
 </div>
 </div>
 </section>
@@ -913,6 +1212,27 @@ mean of x mean of y
 <pre><code>[1] 0.595</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>sqrt(...)</code> : menghitung akar kuadrat.</li>
+<li><code>length(x)</code> : menghitung banyaknya data.</li>
+<li><code>var(x)</code> : menghitung varians.</li>
+<li><code>mean(x)</code> : menghitung rata-rata.</li>
+<li><code>cohen_d(desain_A, desain_B)</code> : fungsi buatan untuk menghitung besar efek Cohen’s d.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>cohen_d()</code> membagi selisih rata-rata dengan simpangan baku gabungan. Patokan umumnya: 0,2 kecil, 0,5 sedang, 0,8 besar.</p>
+</div>
+</div>
 <p><strong>Kesimpulan:</strong> Terdapat perbedaan yang signifikan antara kedua desain, Welch <span class="math inline">\(t(45.8) = 2.24\)</span>, <span class="math inline">\(p = 0.03\)</span>. Desain baru rata-rata 7.7 detik lebih cepat (CI 95%: 0.8–14.6 detik), dengan besar efek <span class="math inline">\(d = 0.6\)</span> (sedang).</p>
 </section>
 </section>
@@ -931,6 +1251,27 @@ mean of x mean of y
 <div class="cell-output cell-output-stdout">
 <pre><code>Pooled  Welch 
  0.255  0.052 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(115)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>replicate(...)</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>rnorm(10, 50, 15)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>t.test(x, y, var.equal = TRUE)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+<li><code>round(rowMeans(sim_tipe1), 3)</code> : membulatkan angka.</li>
+<li><code>rowMeans(sim_tipe1)</code> : menghitung rata-rata tiap baris.</li>
+</ul>
+<p><strong>Tujuan:</strong> Mengulang 5.000 kali ketika <span class="math inline">\(H_0\)</span> benar, lalu menghitung seberapa sering tiap metode menolaknya. Angka yang baik berada di sekitar 0,05.</p>
 </div>
 </div>
 <p>Uji pooled menolak <span class="math inline">\(H_0\)</span> yang benar jauh lebih sering dari 5%, sedangkan Welch tetap mendekati 5%.</p>
@@ -974,11 +1315,49 @@ mean of x mean of y
 12      K12      66      70       4</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>paste0("K", sprintf("%02d", 1:12))</code> : menggabungkan teks dan angka tanpa spasi.</li>
+<li><code>sprintf("%02d", 1:12)</code> : menyusun teks dengan format tertentu.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>data.frame()</code> menyimpan skor sebelum dan sesudah per karyawan, lalu kolom <code>selisih</code> dihitung.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">Mean_selisih =</span> <span class="fu">mean</span>(pelatihan<span class="sc">$</span>selisih), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Mean_selisih   SD_selisih 
        4.583        1.782 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>mean(pelatihan$selisih)</code> : menghitung rata-rata.</li>
+<li><code>sd(pelatihan$selisih)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> Rata-rata dan simpangan baku selisih, dua angka yang menentukan uji berpasangan.</p>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
@@ -999,6 +1378,27 @@ mean of x mean of y
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>par(mfrow = c(1, 2))</code> : mengatur tata letak dan margin grafik.</li>
+<li><code>matplot(...)</code> : menggambar beberapa garis sekaligus.</li>
+<li><code>axis(...)</code> : mengatur label sumbu.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>seq(-1, 8, by = 1)</code> : membuat deretan angka berjarak teratur.</li>
+<li><code>abline(...)</code> : menambah garis lurus bantu pada grafik.</li>
+</ul>
+<p><strong>Tujuan:</strong> Grafik kiri menghubungkan skor tiap orang, grafik kanan menampilkan sebaran selisih. Garis merah menandai “tidak ada perubahan”.</p>
+</div>
+</div>
 <p>Hampir semua garis naik; seluruh selisih positif.</p>
 <p><strong>Hipotesis:</strong> <span class="math inline">\(H_0: \mu_d \leq 0\)</span> (pelatihan tidak menaikkan skor); <span class="math inline">\(H_1: \mu_d &gt; 0\)</span>; <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
 <div class="cell" data-layout-align="center">
@@ -1008,6 +1408,27 @@ mean of x mean of y
 <div class="cell-output cell-output-stdout">
 <pre><code>       t df   p_value
 1 8.9115 11 1.154e-06</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>d &lt;- pelatihan$selisih</code> : menyimpan nilai tersebut ke variabel <code>d</code>.</li>
+<li><code>mean(d)</code> : menghitung rata-rata.</li>
+<li><code>sd(d)</code> : menghitung simpangan baku.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>signif(1 - pt(t_d, length(d) - 1), 4)</code> : membulatkan ke sejumlah angka penting.</li>
+<li><code>pt(t_d, length(d) - 1)</code> : peluang kumulatif distribusi t.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji berpasangan pada dasarnya uji t satu sampel terhadap selisih.</p>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
@@ -1024,6 +1445,22 @@ alternative hypothesis: true mean difference is greater than 0
 sample estimates:
 mean difference 
        4.583333 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>paired = TRUE</code> memberi tahu R bahwa kedua vektor berasal dari orang yang sama, dengan urutan yang cocok.</p>
 </div>
 </div>
 </section>
@@ -1063,11 +1500,50 @@ mean difference
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+<li><code>signif(...)</code> : membulatkan ke sejumlah angka penting.</li>
+</ul>
+<p><strong>Tujuan:</strong> Membandingkan analisis berpasangan dengan analisis independen pada data yang sama.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">SD_skor_sebelum =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>sebelum), <span class="at">SD_selisih =</span> <span class="fu">sd</span>(pelatihan<span class="sc">$</span>selisih)), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>SD_skor_sebelum      SD_selisih 
           10.68            1.78 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>sd(pelatihan$sebelum)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> Membandingkan simpangan baku antarorang dengan simpangan baku kenaikan. Inilah sebab uji berpasangan lebih peka.</p>
 </div>
 </div>
 <p>Karyawan sangat berbeda kemampuan awalnya (SD skor sekitar 11 poin), tetapi kenaikan tiap orang relatif konsisten (SD selisih hanya sekitar 1.8). Analisis berpasangan menghilangkan variasi antarindividu dan hanya melihat perubahan <em>dalam diri</em> setiap orang, sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak tidak signifikan.</p>
@@ -1089,6 +1565,7 @@ mean difference
 </section>
 <section id="menafsirkan-dan-melaporkan-hasil" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="menafsirkan-dan-melaporkan-hasil"><span class="header-section-number">3.8</span> Menafsirkan dan Melaporkan Hasil</h2>
+<p>Angka dari R baru berguna jika dibaca dengan benar dan dilaporkan lengkap. Bagian ini menjelaskan isi output dan cara menuliskannya.</p>
 <section id="anatomi-output-t.test" class="level3" data-number="3.8.1">
 <h3 data-number="3.8.1" class="anchored" data-anchor-id="anatomi-output-t.test"><span class="header-section-number">3.8.1</span> Anatomi Output <code>t.test()</code></h3>
 <table class="caption-top table">
@@ -1138,6 +1615,23 @@ mean difference
  2.24005339 45.77805471  0.02998521 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(desain_A, desain_B)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Hasil uji disimpan di objek <code>hasil</code>. <code>unname()</code> merapikan nama saat mengambil t, df, dan p-value.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>conf.int</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1146,11 +1640,43 @@ attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>hasil$conf.int</code> : menampilkan hasil perhitungan ini.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang kepercayaan untuk selisih rata-rata (A dikurangi B).</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>hasil<span class="sc">$</span>estimate</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean of x mean of y 
  73.49643  65.82500 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>hasil$estimate</code> : menampilkan hasil perhitungan ini.</li>
+</ul>
+<p><strong>Tujuan:</strong> Rata-rata masing-masing kelompok.</p>
 </div>
 </div>
 </section>
@@ -1183,6 +1709,29 @@ attr(,"conf.level")
 2 Luring 54.05 67.05 13.0</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(2026)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>n_lur &lt;- 20</code> : menyimpan nilai tersebut ke variabel <code>n_lur</code>.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>rep("Luring", n_lur)</code> : mengulang nilai.</li>
+<li><code>rnorm(n_lur, 58, 10)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>ifelse(...)</code> : memilih nilai berdasarkan syarat benar atau salah.</li>
+<li><code>aggregate(...)</code> : merangkum data per kelompok.</li>
+<li><code>cbind(pre, post, gain)</code> : menggabungkan hasil sebagai kolom.</li>
+</ul>
+<p><strong>Tujuan:</strong> Data buatan peserta luring dan daring. <code>ifelse()</code> memberi kenaikan berbeda menurut format, dan <code>aggregate()</code> merata-ratakan per kelompok.</p>
+</div>
+</div>
 <section id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70" class="level3" data-number="3.9.1">
 <h3 data-number="3.9.1" class="anchored" data-anchor-id="pertanyaan-1-apakah-rata-rata-post-test-seluruh-peserta-mencapai-standar-kompetensi-70"><span class="header-section-number">3.9.1</span> Pertanyaan 1: Apakah Rata-rata Post-test Seluruh Peserta Mencapai Standar Kompetensi 70?</h3>
 <p>Uji t satu sampel; <span class="math inline">\(H_0: \mu \leq 70\)</span> vs <span class="math inline">\(H_1: \mu &gt; 70\)</span>.</p>
@@ -1203,12 +1752,45 @@ mean of x
        68 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji satu sampel terhadap standar 70, arah kanan.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>post)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 64.9 71.1
 attr(,"conf.level")
 [1] 0.95</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(t.test(kasus$post)$conf.int, 2)</code> : membulatkan angka.</li>
+<li><code>t.test(kasus$post)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang dua sisi rata-rata <em>post-test</em>.</p>
 </div>
 </div>
 </section>
@@ -1232,12 +1814,45 @@ mean difference
        11.09091 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji berpasangan <em>post</em> terhadap <em>pre</em>, arah kanan.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(kasus<span class="sc">$</span>gain)<span class="sc">$</span>conf.int, <span class="dv">2</span>)           <span class="co"># CI dua sisi untuk rata-rata kenaikan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  9.38 12.80
 attr(,"conf.level")
 [1] 0.95</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(t.test(kasus$gain)$conf.int, 2)</code> : membulatkan angka.</li>
+<li><code>t.test(kasus$gain)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang kepercayaan rata-rata kenaikan skor.</p>
 </div>
 </div>
 </section>
@@ -1257,6 +1872,25 @@ attr(,"conf.level")
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>gain_lur &lt;- kasus$gain[kasus$format == "Luring"]</code> : menyimpan nilai tersebut ke variabel <code>gain_lur</code>.</li>
+<li><code>gain_dar &lt;- kasus$gain[kasus$format == "Daring"]</code> : menyimpan nilai tersebut ke variabel <code>gain_dar</code>.</li>
+<li><code>boxplot(...)</code> : membuat diagram kotak untuk membandingkan sebaran.</li>
+<li><code>c("#a1d99b", "#9ecae1")</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Memisahkan kenaikan skor per format, lalu membandingkannya dengan boxplot.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">t.test</span>(gain_lur, gain_dar)</span>
 <span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>q3</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1274,10 +1908,43 @@ mean of x mean of y
      13.0       9.5 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(gain_lur, gain_dar)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji Welch antara dua format karena pesertanya berbeda orang.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(gain_lur, gain_dar), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.648</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(cohen_d(gain_lur, gain_dar), 3)</code> : membulatkan angka.</li>
+<li><code>cohen_d(gain_lur, gain_dar)</code> : fungsi buatan untuk menghitung besar efek Cohen’s d.</li>
+</ul>
+<p><strong>Tujuan:</strong> Besar efek perbedaan kedua format.</p>
 </div>
 </div>
 </section>
@@ -1322,6 +1989,23 @@ mean of x mean of y
 10 10   2.0   3.4     1.4</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>reshape(...)</code> : mengubah bentuk tabel.</li>
+<li><code>c("ID", "obat1", "obat2")</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>reshape()</code> mengubah data <code>sleep</code> dari bentuk panjang menjadi satu baris per orang, agar selisih bisa dihitung.</p>
+</div>
+</div>
 <section id="tugas-1-tentukan-desain-dan-uji-yang-tepat" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-1-tentukan-desain-dan-uji-yang-tepat">Tugas 1: Tentukan desain dan uji yang tepat</h4>
 <p><strong>Jawaban:</strong> desain <strong>berpasangan</strong> (setiap pasien menerima kedua obat), sehingga yang tepat adalah uji t berpasangan pada selisih obat 2 – obat 1.</p>
@@ -1344,10 +2028,42 @@ mean difference
            1.58 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(...)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji berpasangan dua arah, sesuai desain datanya.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sleep_wide<span class="sc">$</span>obat2, sleep_wide<span class="sc">$</span>obat1)<span class="sc">$</span>p.value</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.07939414</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(sleep_wide$obat2, sleep_wide$obat1)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji independen (keliru) sebagai pembanding p-value.</p>
 </div>
 </div>
 <p><strong>Jawaban:</strong> uji berpasangan menghasilkan p-value sekitar 0.0028 (signifikan pada 5%), sedangkan uji independen yang keliru menghasilkan sekitar 0.079 (tidak signifikan). Mengabaikan pasangan membuang informasi bahwa setiap pasien menjadi kontrol bagi dirinya sendiri.</p>
@@ -1363,6 +2079,23 @@ mean difference
 <p><img src="bab-3_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>qqnorm(...)</code> : membuat QQ-plot untuk memeriksa normalitas.</li>
+<li><code>qqline(...)</code> : menambah garis acuan pada QQ-plot.</li>
+</ul>
+<p><strong>Tujuan:</strong> Pada uji berpasangan, yang diperiksa normalitasnya adalah <strong>selisih</strong>, bukan data asli.</p>
 </div>
 </div>
 <p><strong>Jawaban:</strong> dengan hanya 10 pasangan, normalitas penting. Titik-titik kira-kira mengikuti garis tanpa outlier yang jelas, sehingga uji t berpasangan masih dapat diterima (dengan catatan ukuran sampel sangat kecil).</p>
@@ -1386,6 +2119,27 @@ $VC
 10.00  7.98  2.75 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>subset(ToothGrowth, dose == 0.5)</code> : mengambil sebagian data sesuai syarat.</li>
+<li><code>tapply(...)</code> : menjalankan fungsi per kelompok.</li>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>length(v)</code> : menghitung banyaknya data.</li>
+<li><code>mean(v)</code> : menghitung rata-rata.</li>
+<li><code>sd(v)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>subset()</code> mengambil dosis 0,5 saja, lalu <code>tapply()</code> meringkas tiap jenis suplemen.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>hasil_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg)</span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>hasil_tg</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1403,10 +2157,43 @@ mean in group OJ mean in group VC
            13.23             7.98 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(len ~ supp, data = tg)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Rumus <code>len ~ supp</code> dibaca “panjang menurut jenis suplemen”.</p>
+</div>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cohen_d</span>(tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"OJ"</span>], tg<span class="sc">$</span>len[tg<span class="sc">$</span>supp <span class="sc">==</span> <span class="st">"VC"</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.42</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>cohen_d(...)</code> : fungsi buatan untuk menghitung besar efek Cohen’s d.</li>
+</ul>
+<p><strong>Tujuan:</strong> Besar efek OJ dibanding VC.</p>
 </div>
 </div>
 </section>
@@ -1434,6 +2221,23 @@ mean of x
     26.14 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>vc2 &lt;- ToothGrowth$len[ToothGrowth$supp == "VC" &amp; ToothGrowth$dose == 2]</code> : menyimpan nilai tersebut ke variabel <code>vc2</code>.</li>
+<li><code>t.test(vc2, mu = 25)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji satu sampel pada kelompok VC dosis 2 terhadap nilai 25.</p>
+</div>
+</div>
 <p><strong>Jawaban:</strong> p-value = 0.472; tidak ada bukti bahwa rata-ratanya berbeda dari 25 – nilai 25 berada di dalam selang kepercayaan 95%.</p>
 </section>
 </section>
@@ -1449,6 +2253,19 @@ mean of x
 <span id="cb82-5"><a href="#cb82-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) Uji t berpasangan -- pasangan hulu-hilir pada HARI YANG SAMA</span></span>
 <span id="cb82-6"><a href="#cb82-6" aria-hidden="true" tabindex="-1"></a><span class="co">#     (kondisi cuaca harian memengaruhi keduanya)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tujuan:</strong> Kunci jawaban berupa pemilihan uji untuk tiap desain.</p>
+</div>
+</div>
 <p><strong>Soal B.</strong> Sampel 16 pengukuran memiliki <span class="math inline">\(\bar{x} = 103{,}2\)</span> dan <span class="math inline">\(s = 6{,}4\)</span>. Uji <span class="math inline">\(H_0: \mu = 100\)</span> vs <span class="math inline">\(H_1: \mu \neq 100\)</span> pada <span class="math inline">\(\alpha = 0{,}05\)</span> secara manual.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
@@ -1456,6 +2273,25 @@ mean of x
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">15</span>)                            <span class="co"># t kritis = 2.131</span></span>
 <span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span><span class="fu">abs</span>(t), <span class="dv">15</span>)                      <span class="co"># p = 0.064 -&gt; gagal menolak H0 pada 5%</span></span>
 <span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Catatan: dengan z (keliru), p = 0.0455 -&gt; "signifikan". Pentingnya memakai t untuk n kecil!</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>sqrt(16)</code> : menghitung akar kuadrat.</li>
+<li><code>qt(0.975, 15)</code> : nilai kritis distribusi t.</li>
+<li><code>pt(-abs(t), 15)</code> : peluang kumulatif distribusi t.</li>
+<li><code>abs(t)</code> : mengambil nilai mutlak.</li>
+</ul>
+<p><strong>Tujuan:</strong> Hitungan t manual dan p-value, dengan catatan bedanya jika keliru memakai z.</p>
+</div>
 </div>
 <p><strong>Soal C.</strong> Kelompok 1: <span class="math inline">\(n = 12\)</span>, <span class="math inline">\(\bar{x} = 45\)</span>, <span class="math inline">\(s = 5\)</span>. Kelompok 2: <span class="math inline">\(n = 15\)</span>, <span class="math inline">\(\bar{x} = 40\)</span>, <span class="math inline">\(s = 6\)</span>. Hitung statistik uji t pooled, df, dan Cohen’s d.</p>
 <div class="cell" data-layout-align="center">
@@ -1465,6 +2301,23 @@ mean of x
 <span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="sc">-</span>t, <span class="dv">25</span>)                             <span class="co"># p = 0.029</span></span>
 <span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>(<span class="dv">45</span> <span class="sc">-</span> <span class="dv">40</span>) <span class="sc">/</span> sp                             <span class="co"># d = 0.90 (besar)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>sqrt((11 * 5^2 + 14 * 6^2) / 25)</code> : menghitung akar kuadrat.</li>
+<li><code>pt(-t, 25)</code> : peluang kumulatif distribusi t.</li>
+</ul>
+<p><strong>Tujuan:</strong> Uji <em>pooled</em> dari ringkasan data (tanpa data mentah), beserta Cohen’s d.</p>
+</div>
+</div>
 <p><strong>Soal D.</strong> Seorang peneliti mengukur waktu reaksi 15 peserta dengan dan tanpa kafein (setiap peserta diuji dua kali), lalu melaporkan hasil <code>t.test(kafein, tanpa)</code> dengan <span class="math inline">\(p = 0{,}18\)</span> dan menyimpulkan “kafein tidak berpengaruh”. Apa kesalahannya?</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
@@ -1472,6 +2325,19 @@ mean of x
 <span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     t.test(kafein, tanpa, paired = TRUE); variasi antarpeserta yang besar menutupi efek.</span></span>
 <span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) "Gagal menolak H0" bukan bukti "tidak berpengaruh"; laporkan CI selisih dan besar efek.</span></span>
 <span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) Periksa juga urutan perlakuan (sebaiknya diacak/diseimbangkan untuk menghindari efek belajar).</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tujuan:</strong> Kunci jawaban berupa kritik terhadap analisis peneliti.</p>
+</div>
 </div>
 <hr>
 </section>
@@ -2211,8 +3077,8 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../references/referensi.html" class="pagination-link" aria-label="Referensi">
-        <span class="nav-page-text">Referensi</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/bab-4.html" class="pagination-link" aria-label="Uji F dan One-Way ANOVA">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

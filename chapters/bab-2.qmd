@@ -43,7 +43,7 @@ Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tam
 
 ---
 
-# Logika Uji Hipotesis
+## Logika Uji Hipotesis
 
 | Pengadilan | Uji Hipotesis |
 |:-----------|:--------------|
@@ -56,7 +56,7 @@ Praktikum ini hanya menggunakan **base R** (tidak memerlukan instalasi paket tam
 | Menghukum orang tak bersalah | Kesalahan Tipe I |
 | Membebaskan orang bersalah | Kesalahan Tipe II |
 
-## Ilustrasi: Apakah Mesin Pengisi Masih Tepat?
+### Ilustrasi: Apakah Mesin Pengisi Masih Tepat?
 
 Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata 250 gram dengan $\sigma = 6$ gram. Sampel 36 kemasan menghasilkan $\bar{x} = 247{,}6$ gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling?
 
@@ -75,17 +75,42 @@ hist(xbar_jika_H0, breaks = 60, col = "#c6dbef", border = "white", freq = FALSE,
 abline(v = c(xbar, 2 * mu0 - xbar), col = "firebrick", lwd = 2, lty = c(1, 2))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `mu0 <- 250` : menyimpan nilai tersebut ke variabel `mu0`.
+- `set.seed(10)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `replicate(100000, mean(rnorm(n, mu0, sigma)))` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `mean(rnorm(n, mu0, sigma))` : menghitung rata-rata.
+- `rnorm(n, mu0, sigma)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `hist(...)` : membuat histogram.
+- `abline(...)` : menambah garis lurus bantu pada grafik.
+
+**Tujuan:** Menyimulasikan 100.000 rata-rata sampel **seandainya $H_0$ benar**. Garis merah utuh menandai rata-rata yang teramati, dan garis putus-putus menandai cerminannya di sisi lain.
+:::
+
 ```{r}
 mean(abs(xbar_jika_H0 - mu0) >= abs(xbar - mu0))   # seberapa sering selisih sebesar ini terjadi
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `mean(...)` : menghitung rata-rata.
+- `abs(xbar_jika_H0 - mu0)` : mengambil nilai mutlak.
+
+**Tujuan:** Menghitung proporsi simulasi yang selisihnya dari 250 sama besar atau lebih besar daripada yang teramati. Ini adalah p-value versi simulasi.
+:::
 
 Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana pun) hanya terjadi sekitar `r round(mean(abs(xbar_jika_H0 - mu0) >= abs(xbar - mu0)) * 100, 1)`% dari waktu. Angka inilah yang disebut ***p-value***. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.
 
 ---
 
-# Merumuskan Hipotesis
+## Merumuskan Hipotesis
 
-## Hipotesis Nol dan Alternatif
+Langkah pertama uji hipotesis adalah mengubah pertanyaan menjadi dua pernyataan yang saling berlawanan, yaitu $H_0$ dan $H_1$, sebelum melihat data.
+
+### Hipotesis Nol dan Alternatif
 
 | | Hipotesis Nol ($H_0$) | Hipotesis Alternatif ($H_1$ atau $H_a$) |
 |:--|:--|:--|
@@ -94,12 +119,12 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 | **Posisi dalam uji** | Diasumsikan benar selama perhitungan | Diterima hanya jika bukti kuat |
 
 ::: {.callout-important}
-## Aturan penting
+### Aturan penting
 
 Hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$), **bukan statistik sampel**. Menulis "$H_0: \bar{x} = 250$" adalah keliru, karena $\bar{x}$ sudah kita ketahui.
 :::
 
-## Tiga Bentuk Hipotesis
+### Tiga Bentuk Hipotesis
 
 | Bentuk | $H_0$ | $H_1$ | Daerah penolakan | Contoh pertanyaan |
 |:-------|:-----:|:-----:|:-----------------|:------------------|
@@ -107,7 +132,7 @@ Hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$
 | **Satu arah kanan** | $\mu \leq \mu_0$ | $\mu > \mu_0$ | Ekor kanan | "Apakah rata-rata TSS melebihi baku mutu?" |
 | **Satu arah kiri** | $\mu \geq \mu_0$ | $\mu < \mu_0$ | Ekor kiri | "Apakah umur baterai kurang dari klaim 20 jam?" |
 
-## Menerjemahkan Kalimat Menjadi Hipotesis
+### Menerjemahkan Kalimat Menjadi Hipotesis
 
 | Kata kunci dalam klaim | Tanda di $H_1$ |
 |:-----------------------|:--------------:|
@@ -116,20 +141,22 @@ Hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$
 | kurang dari, menurun, lebih rendah, lebih cepat (waktu) | $<$ |
 
 ::: {.callout-warning}
-## Tentukan arah sebelum melihat data
+### Tentukan arah sebelum melihat data
 
 Memilih uji satu arah setelah melihat arah selisih pada data adalah kecurangan: p-value menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
 :::
 
 ---
 
-# Komponen Uji Hipotesis
+## Komponen Uji Hipotesis
 
-## Tingkat Signifikansi ($\alpha$)
+Setiap uji hipotesis tersusun dari tingkat signifikansi, statistik uji, nilai kritis atau p-value, dan aturan keputusan. Keempatnya dibahas satu per satu di bawah ini.
+
+### Tingkat Signifikansi ($\alpha$)
 
 $\alpha$ adalah batas peluang **kesalahan Tipe I** yang bersedia kita tanggung -- peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ ditetapkan **sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
-## Statistik Uji
+### Statistik Uji
 
 Statistik uji mengukur seberapa jauh estimasi sampel dari nilai $H_0$, dalam satuan standard error:
 
@@ -140,9 +167,18 @@ z_hitung <- (xbar - mu0) / se
 z_hitung
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `z_hitung <- (xbar - mu0) / se` : menghitung lalu menyimpan hasilnya ke variabel `z_hitung`.
+- `z_hitung` : menampilkan hasil perhitungan ini.
+
+**Tujuan:** Statistik z menyatakan jarak rata-rata sampel dari nilai $H_0$ dalam satuan standard error.
+:::
+
 Rata-rata sampel berada `r abs(round(z_hitung, 2))` standard error di bawah nilai yang diklaim.
 
-## Nilai Kritis dan Daerah Penolakan
+### Nilai Kritis dan Daerah Penolakan
 
 Nilai kritis adalah batas yang memisahkan daerah "tidak mengejutkan" dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
@@ -150,6 +186,16 @@ Nilai kritis adalah batas yang memisahkan daerah "tidak mengejutkan" dan daerah 
 alpha <- 0.05
 c(Dua_arah = qnorm(1 - alpha / 2), Kanan = qnorm(1 - alpha), Kiri = qnorm(alpha))
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `alpha <- 0.05` : menyimpan nilai tersebut ke variabel `alpha`.
+- `c(...)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `qnorm(1 - alpha / 2)` : mencari nilai z dari sebuah peluang.
+
+**Tujuan:** `qnorm()` memberi batas daerah penolakan untuk uji dua arah, satu arah kanan, dan satu arah kiri.
+:::
 
 ```{r}
 #| fig-height: 3.3
@@ -170,12 +216,26 @@ gambar_daerah("kiri", "Kiri (-1,645)")
 par(mfrow = c(1, 1))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `seq(-4, 4, length.out = 400)` : membuat deretan angka berjarak teratur.
+- `plot(...)` : membuat grafik.
+- `dnorm(x)` : tinggi kurva distribusi normal.
+- `polygon(...)` : mengarsir suatu daerah pada grafik.
+- `qnorm(1 - alpha / 2)` : mencari nilai z dari sebuah peluang.
+- `gambar_daerah("dua", "Dua arah (1,96)")` : fungsi buatan untuk menggambar daerah penolakan.
+
+**Tujuan:** Fungsi `gambar_daerah()` menggambar kurva normal, lalu `polygon()` mengarsir daerah penolakan sesuai arah uji.
+:::
+
 Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji dua arah, $\alpha$ dibagi dua ke kedua ekor.
 
-## P-Value
+### P-Value
 
 ::: {.callout-important}
-## P-value
+### P-value
 
 ***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
 :::
@@ -191,6 +251,15 @@ p_dua <- 2 * (1 - pnorm(abs(z_hitung)))
 p_dua
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `pnorm(abs(z_hitung))` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `abs(z_hitung)` : mengambil nilai mutlak.
+
+**Tujuan:** P-value dua arah adalah luas ekor di luar $|z|$, dikali dua. `abs()` mengambil nilai mutlak.
+:::
+
 ```{r}
 #| fig-height: 3.8
 x <- seq(-4, 4, length.out = 400)
@@ -204,7 +273,20 @@ abline(v = c(-1.96, 1.96), lty = 2, col = "firebrick")
 text(z_hitung, 0.12, labels = paste0("z = ", z_hitung), pos = 2)
 ```
 
-## Keputusan: Dua Pendekatan yang Setara
+::: {.callout-tip}
+## Catatan Kode
+
+- `seq(-4, 4, length.out = 400)` : membuat deretan angka berjarak teratur.
+- `plot(...)` : membuat grafik.
+- `dnorm(x)` : tinggi kurva distribusi normal.
+- `polygon(...)` : mengarsir suatu daerah pada grafik.
+- `abline(...)` : menambah garis lurus bantu pada grafik.
+- `text(...)` : menulis keterangan pada grafik.
+
+**Tujuan:** Grafik yang memperlihatkan p-value sebagai luas arsiran biru. Garis merah putus-putus adalah batas kritis $\pm 1{,}96$.
+:::
+
+### Keputusan: Dua Pendekatan yang Setara
 
 | Pendekatan | Tolak $H_0$ jika | Contoh mesin kopi |
 |:-----------|:-----------------|:------------------|
@@ -221,14 +303,14 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan p-value lebi
 | $< 0{,}01$ | Sangat kuat |
 
 ::: {.callout-warning}
-## "Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar"
+### "Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar"
 
 Sama seperti "tidak terbukti bersalah" tidak berarti "terbukti tidak bersalah". Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.
 :::
 
 ---
 
-# Prosedur Lima Langkah
+## Prosedur Lima Langkah
 
 | Langkah | Isi |
 |:-------:|:----|
@@ -251,7 +333,21 @@ uji_z <- function(xbar, mu0, sigma, n, arah = c("dua", "kanan", "kiri"), alpha =
 }
 ```
 
-## Contoh 1 (Dua Arah): Mesin Pengisi Kopi
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `match.arg(arah)` : memastikan pilihan yang dimasukkan valid.
+- `switch(...)` : memilih rumus sesuai pilihan yang diberikan.
+- `pnorm(abs(z))` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `qnorm(1 - alpha / 2)` : mencari nilai z dari sebuah peluang.
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `ifelse(...)` : memilih nilai berdasarkan syarat benar atau salah.
+
+**Tujuan:** `uji_z()` adalah fungsi buatan untuk uji z satu sampel. `match.arg()` memastikan pilihan arah valid, `switch()` memilih rumus sesuai arah, dan hasilnya berisi z, nilai kritis, p-value, serta keputusan.
+:::
+
+### Contoh 1 (Dua Arah): Mesin Pengisi Kopi
 
 1. $H_0: \mu = 250$ gram (mesin tepat); $H_1: \mu \neq 250$ gram (mesin perlu dikalibrasi).
 2. $\alpha = 0{,}05$.
@@ -261,10 +357,18 @@ uji_z <- function(xbar, mu0, sigma, n, arah = c("dua", "kanan", "kiri"), alpha =
 uji_z(xbar = 247.6, mu0 = 250, sigma = 6, n = 36, arah = "dua")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+
+**Tujuan:** Memakai `uji_z()` untuk kasus mesin kopi dengan uji dua arah.
+:::
+
 4. $\lvert z \rvert = 2{,}4 > 1{,}96$ dan p-value $\approx 0{,}016 < 0{,}05$ ⇒ **tolak $H_0$**.
 5. **Kesimpulan:** pada taraf signifikansi 5%, terdapat bukti yang cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan dikalibrasi.
 
-## Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
+### Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan $\sigma = 10$ jam. Sampel 50 pengiriman menghasilkan $\bar{x} = 50{,}1$ jam.
 
@@ -275,13 +379,21 @@ Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 
 uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+
+**Tujuan:** Uji satu arah kanan: yang dicari hanya bukti bahwa waktu pengiriman **lebih lama** dari 48.
+:::
+
 **Kesimpulan:** p-value $\approx 0{,}069 > 0{,}05$, sehingga **gagal menolak $H_0$**. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata waktu pengiriman melebihi 48 jam. Ini *tidak* membuktikan klaim perusahaan benar; dengan p-value 0,07, ada indikasi lemah yang layak ditindaklanjuti dengan sampel lebih besar.
 
 Perhatikan: jika asosiasi konsumen memakai uji dua arah, p-value-nya menjadi dua kali lipat (sekitar 0,14). Arah uji harus ditentukan dari pertanyaan penelitian **sebelum** melihat data.
 
 ---
 
-# Hubungan Uji Dua Arah dan Selang Kepercayaan
+## Hubungan Uji Dua Arah dan Selang Kepercayaan
 
 Uji dua arah dengan taraf $\alpha$ setara dengan memeriksa apakah $\mu_0$ berada di dalam selang kepercayaan $(1-\alpha) \times 100\%$:
 
@@ -294,13 +406,26 @@ round(ci, 3)
 250 >= ci[1] & 250 <= ci[2]   # FALSE -> 250 di luar selang -> konsisten dengan "tolak H0"
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `c(-1, 1)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `qnorm(0.975)` : mencari nilai z dari sebuah peluang.
+- `sqrt(36)` : menghitung akar kuadrat.
+- `round(ci, 3)` : membulatkan angka.
+
+**Tujuan:** Membuat selang kepercayaan 95%, lalu memeriksa apakah 250 berada di dalamnya. Jika di luar, uji dua arah pada $\alpha = 0{,}05$ juga menolak $H_0$.
+:::
+
 Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan rentang nilai $\mu$ yang masuk akal -- di sini rata-rata pengisian kemungkinan antara `r round(ci[1], 1)` dan `r round(ci[2], 1)` gram, sehingga kekurangannya kemungkinan antara `r round(250 - ci[2], 1)` dan `r round(250 - ci[1], 1)` gram per kemasan.
 
 ---
 
-# Kesalahan Tipe I, Tipe II, dan Power
+## Kesalahan Tipe I, Tipe II, dan Power
 
-## Tabel Keputusan
+Keputusan dari sampel bisa keliru. Bagian ini membahas dua jenis kekeliruan tersebut dan peluang uji untuk mendeteksi perbedaan yang memang ada (*power*).
+
+### Tabel Keputusan
 
 | | $H_0$ benar | $H_0$ salah |
 |:--|:--|:--|
@@ -314,7 +439,7 @@ Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan rentang ni
 | Filter spam ($H_0$: bukan spam) | Email penting masuk folder spam | Spam lolos ke kotak masuk |
 | Uji A/B ($H_0$: desain baru tidak lebih baik) | Meluncurkan desain yang sebenarnya tidak lebih baik | Melewatkan desain yang sebenarnya lebih baik |
 
-## Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
+### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
 
 Jika mesin benar-benar tepat ($\mu = 250$) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak $H_0$?
 
@@ -328,6 +453,19 @@ p_values_H0 <- replicate(10000, {
 mean(p_values_H0 <= 0.05)   # proporsi kesalahan Tipe I
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(101)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `rnorm(36, mean = 250, sd = 6)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `mean(x)` : menghitung rata-rata.
+- `pnorm(abs(z))` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `abs(z)` : mengambil nilai mutlak.
+
+**Tujuan:** Mengulang uji 10.000 kali pada data yang memang memenuhi $H_0$. Proporsi p-value $\le 0{,}05$ adalah peluang Kesalahan Tipe I.
+:::
+
 ```{r}
 #| fig-height: 3.8
 hist(p_values_H0, breaks = 20, col = "#c6dbef", border = "white",
@@ -335,9 +473,18 @@ hist(p_values_H0, breaks = 20, col = "#c6dbef", border = "white",
 abline(v = 0.05, col = "firebrick", lwd = 2)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `hist(...)` : membuat histogram.
+- `abline(v = 0.05, col = "firebrick", lwd = 2)` : menambah garis lurus bantu pada grafik.
+
+**Tujuan:** Histogram p-value ketika $H_0$ benar. Bentuknya yang rata menunjukkan semua rentang p-value sama mungkin.
+:::
+
 Ketika $H_0$ benar, p-value tersebar **merata** antara 0 dan 1; sekitar 5% di antaranya jatuh di bawah 0,05 murni karena kebetulan. Itulah makna $\alpha$.
 
-## Simulasi: Kesalahan Tipe II dan Power
+### Simulasi: Kesalahan Tipe II dan Power
 
 Sekarang anggap mesin **benar-benar** mengisi rata-rata 248 gram ($H_0$ salah). Seberapa sering uji kita mendeteksinya?
 
@@ -357,9 +504,24 @@ c(Power_simulasi = power_sim(248, 36), Power_teori = round(power_teori(248, 36),
   Beta_teori = round(1 - power_teori(248, 36), 4))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `mean(...)` : menghitung rata-rata.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `rnorm(n, mu_benar, 6)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `pnorm(abs(z))` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `qnorm(1 - alpha / 2)` : mencari nilai z dari sebuah peluang.
+- `set.seed(102)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `power_sim(248, 36)` : fungsi buatan: power lewat simulasi.
+
+**Tujuan:** `power_sim()` menaksir *power* lewat simulasi dan `power_teori()` lewat rumus. $\beta$ adalah $1 - \text{power}$.
+:::
+
 Dengan $n = 36$, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sekitar 48% dari waktu mesin yang salah setel **lolos** (kesalahan Tipe II).
 
-## Kurva Power: Faktor yang Memengaruhi
+### Kurva Power: Faktor yang Memengaruhi
 
 ```{r}
 #| fig-height: 4.5
@@ -373,6 +535,19 @@ abline(h = c(0.05, 0.8), lty = 3, col = "grey50")
 legend("top", bty = "n", lwd = 2, lty = c(1, 1, 2), col = c("#4C72B0", "#DD8452", "#4C72B0"), cex = 0.8,
        legend = c("n = 36, alpha = 0,05", "n = 100, alpha = 0,05", "n = 36, alpha = 0,01"))
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `seq(245, 255, by = 0.05)` : membuat deretan angka berjarak teratur.
+- `plot(...)` : membuat grafik.
+- `power_teori(mu_seq, 36)` : fungsi buatan: power lewat rumus.
+- `lines(...)` : menambah garis pada grafik.
+- `abline(...)` : menambah garis lurus bantu pada grafik.
+- `legend(...)` : menambah keterangan warna atau garis.
+
+**Tujuan:** Menggambar *power* untuk berbagai nilai rata-rata sebenarnya. Bandingkan pengaruh memperbesar $n$ dan memperkecil $\alpha$.
+:::
 
 | Faktor | Jika dinaikkan | Power |
 |:-------|:---------------|:------|
@@ -392,11 +567,24 @@ n_power <- function(delta, sigma, alpha = 0.05, power = 0.80) {
 n_power(delta = 2, sigma = 6)   # sampel agar selisih 2 gram terdeteksi dengan power 80%
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `ceiling(...)` : membulatkan ke atas.
+- `qnorm(1 - alpha / 2)` : mencari nilai z dari sebuah peluang.
+- `n_power(delta = 2, sigma = 6)` : fungsi buatan: sampel minimum untuk power tertentu.
+
+**Tujuan:** `n_power()` menghitung sampel yang diperlukan agar selisih tertentu terdeteksi dengan *power* yang diinginkan.
+:::
+
 ---
 
-# Menafsirkan Hasil Uji dengan Bijak
+## Menafsirkan Hasil Uji dengan Bijak
 
-## Signifikansi Statistik vs Signifikansi Praktis
+Hasil "signifikan" belum tentu penting. Bagian ini membahas cara membaca hasil uji agar tidak salah menyimpulkan.
+
+### Signifikansi Statistik vs Signifikansi Praktis
 
 Dengan sampel sangat besar, selisih yang sangat kecil pun menjadi "signifikan secara statistik".
 
@@ -407,9 +595,19 @@ kable(rbind(
 ), caption = "Selisih 0,2 gram: tidak signifikan vs sangat signifikan")
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `kable(...)` : menampilkan tabel yang rapi.
+- `rbind(...)` : menumpuk hasil sebagai baris tabel.
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+
+**Tujuan:** Selisih rata-rata yang sama diuji dengan dua ukuran sampel. `rbind()` menyatukan kedua hasil dalam satu tabel.
+:::
+
 Selisih 0,2 gram per kemasan (0,08%) kemungkinan tidak penting secara praktis, meskipun signifikan secara statistik pada $n = 100.000$. Karena itu, selalu laporkan **besar efek** (selisih dan selang kepercayaannya), bukan hanya p-value.
 
-## Miskonsepsi tentang P-Value
+### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
 |:-----------|:-----------:|:-----------|
@@ -420,7 +618,7 @@ Selisih 0,2 gram per kemasan (0,08%) kemungkinan tidak penting secara praktis, m
 | "p = 0,049 dan p = 0,051 memberi bukti yang sangat berbeda." | **Salah** | Keduanya menunjukkan kekuatan bukti yang hampir sama |
 | "Jika $H_0$ benar, p-value kurang dari 0,05 terjadi sekitar 5% dari waktu." | **Benar** | Inilah makna $\alpha$ |
 
-## Bahaya Uji Berganda (P-Hacking)
+### Bahaya Uji Berganda (P-Hacking)
 
 Jika kita menguji banyak hipotesis sekaligus -- atau mencoba banyak cara analisis sampai ada yang "signifikan" -- peluang setidaknya satu kesalahan Tipe I melonjak.
 
@@ -429,12 +627,35 @@ k <- c(1, 5, 10, 20, 50)
 data.frame(Banyak_uji = k, P_minimal_satu_false_positive = round(1 - (1 - 0.05)^k, 3))
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `c(1, 5, 10, 20, 50)` : menggabungkan beberapa nilai menjadi satu deretan.
+- `data.frame(...)` : menyusun data menjadi tabel.
+- `round(1 - (1 - 0.05)^k, 3)` : membulatkan angka.
+
+**Tujuan:** Menghitung peluang mendapat minimal satu hasil signifikan palsu ketika melakukan $k$ uji yang saling bebas.
+:::
+
 ```{r}
 set.seed(103)
 # 20 "fitur" acak tanpa hubungan apa pun dengan target, masing-masing diuji
 p20 <- replicate(20, { x <- rnorm(30, 0, 1); 2 * (1 - pnorm(abs(mean(x) / (1 / sqrt(30))))) })
 sum(p20 <= 0.05)
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(103)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `replicate(...)` : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.
+- `rnorm(30, 0, 1)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `pnorm(abs(mean(x) / (1 / sqrt(30))))` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `mean(x)` : menghitung rata-rata.
+- `sum(p20 <= 0.05)` : menjumlahkan nilai.
+
+**Tujuan:** Membuat 20 uji pada data acak tanpa efek apa pun, lalu menghitung berapa yang tampak "signifikan".
+:::
 
 Dengan 20 uji independen, peluang setidaknya satu hasil "signifikan" padahal semua $H_0$ benar adalah sekitar 64%. Solusi sederhana adalah **koreksi Bonferroni**: pakai $\alpha/k$ untuk setiap uji (misalnya $0{,}05/20 = 0{,}0025$), atau tetapkan satu hipotesis utama sebelum melihat data.
 
@@ -443,9 +664,18 @@ sum(p20 <= 0.05 / 20)
 p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `sum(p20 <= 0.05 / 20)` : menjumlahkan nilai.
+- `p.adjust(...)` : mengoreksi p-value karena uji berganda.
+
+**Tujuan:** Koreksi Bonferroni: batas signifikansi dibagi banyaknya uji. `p.adjust()` melakukan hal setara dengan mengalikan p-value.
+:::
+
 ---
 
-# Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
+## Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
 
 **Konteks:** Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) 50 mg/L untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui $\sigma = 12$ mg/L.
 
@@ -455,7 +685,20 @@ tss <- round(rnorm(30, mean = 54, sd = 12), 1)
 round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 2)
 ```
 
-## Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(2026)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `rnorm(30, mean = 54, sd = 12)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `length(tss)` : menghitung banyaknya data.
+- `mean(tss)` : menghitung rata-rata.
+- `sd(tss)` : menghitung simpangan baku.
+- `median(tss)` : mencari nilai tengah.
+
+**Tujuan:** Data buatan 30 pengukuran TSS, diringkas dengan banyak data, rata-rata, simpangan baku, dan median.
+:::
+
+### Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
 
 Ada dua cara merumuskan hipotesis, dan pilihannya bukan sekadar teknis:
 
@@ -464,7 +707,7 @@ Ada dua cara merumuskan hipotesis, dan pilihannya bukan sekadar teknis:
 | **A** (praduga patuh) | $\mu \leq 50$ | $\mu > 50$ | Perusahaan dianggap patuh sampai ada bukti kuat melanggar |
 | **B** (praduga melanggar) | $\mu \geq 50$ | $\mu < 50$ | Perusahaan harus membuktikan dirinya patuh |
 
-## Langkah 2--4: Menjalankan Kedua Rumusan
+### Langkah 2--4: Menjalankan Kedua Rumusan
 
 ```{r}
 kable(rbind(
@@ -473,7 +716,18 @@ kable(rbind(
 ), caption = "Data yang sama, dua rumusan hipotesis")
 ```
 
-## Langkah 5: Konsekuensi Kesalahan
+::: {.callout-tip}
+## Catatan Kode
+
+- `kable(...)` : menampilkan tabel yang rapi.
+- `rbind(...)` : menumpuk hasil sebagai baris tabel.
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+- `mean(tss)` : menghitung rata-rata.
+
+**Tujuan:** Data yang sama diuji dengan dua rumusan: membuktikan melanggar (arah kanan) atau membuktikan patuh (arah kiri).
+:::
+
+### Langkah 5: Konsekuensi Kesalahan
 
 | Rumusan | Kesalahan Tipe I | Kesalahan Tipe II |
 |:-------:|:-----------------|:------------------|
@@ -488,7 +742,20 @@ power_kanan <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
 round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50, 12, 60)), 3)
 ```
 
-## Pertanyaan Diskusi dan Jawaban
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `pnorm(...)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `qnorm(1 - alpha)` : mencari nilai z dari sebuah peluang.
+- `sqrt(n)` : menghitung akar kuadrat.
+- `round(...)` : membulatkan angka.
+- `power_kanan(55, 50, 12, 30)` : fungsi buatan: power uji arah kanan.
+
+**Tujuan:** Menghitung *power* uji arah kanan jika rata-rata sebenarnya 55, untuk 30 dan 60 sampel.
+:::
+
+### Pertanyaan Diskusi dan Jawaban
 
 **1. Apa kesimpulan rumusan A?**
 
@@ -508,9 +775,9 @@ Rumusan $H_0$ menentukan siapa yang diuntungkan oleh keraguan. Pilihan itu harus
 
 ---
 
-# Latihan Mandiri
+## Latihan Mandiri
 
-## Latihan Utama: Umur Baterai Ponsel
+### Latihan Utama: Umur Baterai Ponsel
 
 **Konteks:** Produsen mengklaim baterai ponselnya bertahan rata-rata 20 jam pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
 
@@ -520,36 +787,67 @@ umur <- round(rnorm(40, mean = 19.3, sd = 2.5), 1)
 round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 ```
 
-### Tugas 1: Rumuskan hipotesis
+::: {.callout-tip}
+## Catatan Kode
+
+- `set.seed(3)` : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.
+- `round(rnorm(40, mean = 19.3, sd = 2.5), 1)` : membulatkan angka.
+- `rnorm(40, mean = 19.3, sd = 2.5)` : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).
+- `length(umur)` : menghitung banyaknya data.
+- `mean(umur)` : menghitung rata-rata.
+- `sd(umur)` : menghitung simpangan baku.
+
+**Tujuan:** Membuat data latihan umur 40 baterai dan meringkasnya.
+:::
+
+#### Tugas 1: Rumuskan hipotesis
 
 Lembaga konsumen curiga umur baterai kurang dari yang diklaim.
 
 **Jawaban:** $H_0: \mu \geq 20$ jam (klaim benar); $H_1: \mu < 20$ jam (klaim berlebihan). Uji satu arah kiri.
 
-### Tugas 2: Hitung statistik uji, nilai kritis, dan p-value ($\alpha = 0{,}05$)
+#### Tugas 2: Hitung statistik uji, nilai kritis, dan p-value ($\alpha = 0{,}05$)
 
 ```{r}
 hasil_lat <- uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri")
 hasil_lat
 ```
 
-### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
+::: {.callout-tip}
+## Catatan Kode
+
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+- `mean(umur)` : menghitung rata-rata.
+
+**Tujuan:** Uji z arah kiri karena yang ingin dibuktikan adalah umur baterai **kurang** dari 20 jam.
+:::
+
+#### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
 
 **Jawaban:** statistik uji $z =$ `r hasil_lat$z` dengan p-value `r hasil_lat$p_value`. Karena p-value kurang dari 0,05, H0 ditolak: terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti yang diklaim.
 
-### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
+#### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
 
 ```{r}
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `uji_z(...)` : fungsi buatan untuk uji z satu sampel.
+- `mean(umur)` : menghitung rata-rata.
+
+**Tujuan:** Uji yang sama dengan $\alpha$ lebih ketat. Bandingkan kolom keputusannya.
+:::
+
 **Jawaban:** pada $\alpha = 0{,}01$ nilai kritisnya `r round(qnorm(0.01), 3)`, sehingga keputusannya menjadi **Gagal menolak H0**. Keputusan dapat berubah menurut $\alpha$ -- itulah sebabnya $\alpha$ harus ditetapkan *sebelum* melihat data, dan p-value sebaiknya dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan buktinya.
 
-### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
+#### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
 
 **Jawaban:** **Tipe I** -- lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). **Tipe II** -- lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).
 
-### Tugas 6 (Tantangan): Power dan ukuran sampel
+#### Tugas 6 (Tantangan): Power dan ukuran sampel
 
 Hitung power uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu tentukan $n$ agar power-nya 90%.
 
@@ -561,9 +859,22 @@ round(power_kiri(19, 20, 2.5, 40), 3)
 ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2)   # n satu arah, power 90%
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `function()` : membuat fungsi sendiri supaya bisa dipakai berulang.
+- `pnorm(...)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+- `qnorm(alpha)` : mencari nilai z dari sebuah peluang.
+- `sqrt(n)` : menghitung akar kuadrat.
+- `power_kiri(19, 20, 2.5, 40)` : fungsi buatan: power uji arah kiri.
+- `ceiling(...)` : membulatkan ke atas.
+
+**Tujuan:** Menghitung *power* uji arah kiri jika rata-rata sebenarnya 19, serta sampel untuk *power* 90%.
+:::
+
 **Jawaban:** dengan 40 unit, selisih 1 jam terdeteksi sekitar 81% dari waktu. Untuk power 90% dibutuhkan sekitar 54 unit.
 
-## Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -579,6 +890,12 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 #     Rumusan bergantung pada klaim yang ingin dibuktikan.
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+**Tujuan:** Kunci jawaban berupa rumusan hipotesis. Arah $H_1$ ditentukan oleh klaim yang ingin dibuktikan.
+:::
+
 **Soal B.** Uji dua arah menghasilkan $z = 1{,}80$. Hitung p-value dan keputusan pada $\alpha = 0{,}05$ dan $0{,}10$. Bagaimana jika ujinya satu arah kanan?
 
 ```{r}
@@ -587,6 +904,14 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 2 * (1 - pnorm(1.80))   # 0.0719 -> gagal tolak (0.05), tolak (0.10)
 1 - pnorm(1.80)         # 0.0359 -> tolak pada 0.05 (jika arah kanan ditetapkan SEBELUM melihat data)
 ```
+
+::: {.callout-tip}
+## Catatan Kode
+
+- `pnorm(1.80)` : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.
+
+**Tujuan:** P-value untuk $z = 1{,}80$, baik dua arah maupun satu arah.
+:::
 
 **Soal C.** Seorang analis melaporkan: "p-value = 0,23, jadi terbukti kampanye iklan tidak berpengaruh terhadap penjualan." Kritik pernyataan ini.
 
@@ -599,6 +924,12 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 # yang masih masuk akal.
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+**Tujuan:** Kunci jawaban berupa penjelasan: gagal menolak $H_0$ tidak membuktikan $H_0$ benar.
+:::
+
 **Soal D.** Sebuah tim menguji 15 variasi warna tombol terhadap warna lama, masing-masing dengan $\alpha = 0{,}05$, dan melaporkan satu variasi yang "signifikan" (p = 0,03). Berapa peluang setidaknya satu hasil signifikan jika sebenarnya tidak ada variasi yang lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
 
 ```{r}
@@ -608,9 +939,18 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 0.05 / 15     # batas Bonferroni = 0.0033; p = 0.03 > 0.0033 -> TIDAK signifikan setelah koreksi
 ```
 
+::: {.callout-tip}
+## Catatan Kode
+
+- `1 - 0.95^15` : menampilkan hasil perhitungan ini.
+- `0.05 / 15` : menampilkan hasil perhitungan ini.
+
+**Tujuan:** Menghitung peluang temuan palsu dari 15 uji dan batas Bonferroni-nya.
+:::
+
 ---
 
-# Kesalahan Umum dalam Uji Hipotesis
+## Kesalahan Umum dalam Uji Hipotesis
 
 1. **Menulis hipotesis tentang statistik sampel** ($H_0: \bar{x} = 250$) -- hipotesis selalu tentang parameter.
 2. **Menaruh kesamaan di $H_1$** -- tanda $=$, $\leq$, $\geq$ selalu berada di $H_0$.
@@ -626,7 +966,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
 |:-------|:---------|
@@ -644,7 +984,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Glosarium Istilah
+## Glosarium Istilah
 
 | Istilah | Definisi Singkat |
 |:--------|:-----------------|
@@ -670,7 +1010,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. Logika uji hipotesis sama dengan pengadilan: asumsikan $H_0$ benar, lalu nilai seberapa mengejutkan data; tolak $H_0$ hanya jika bukti kuat.
 2. Hipotesis dinyatakan tentang parameter; $H_0$ selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian sebelum melihat data.
@@ -683,7 +1023,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ---
 
-# Referensi Pendukung
+## Referensi Pendukung
 
 Materi ini merangkum konsep dasar uji hipotesis (*fundamentals of hypothesis testing*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 

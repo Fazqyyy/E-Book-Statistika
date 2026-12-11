@@ -5,7 +5,7 @@ author: "Fadilah Al Zidny"
 
 # Kata Pengantar {.unnumbered}
 
-Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Quarto Template"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
+Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Pengantar Statistika"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
 
 Quarto merupakan perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna mengintegrasikan teks, kode pemrograman, hasil analisis, visualisasi data, serta berbagai elemen pendukung lainnya ke dalam satu dokumen. Dengan Quarto, proses penulisan dan publikasi dapat dilakukan secara lebih terstruktur, reproducible, dan efisien dalam berbagai format keluaran, seperti HTML, PDF, Microsoft Word, serta format publikasi lainnya.
 
@@ -27,11 +27,25 @@ Penulis
 
 ## Penulis 
 
-![Foto Fadilah Al Zidny](images/author/fadil.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
+::: {.kartu-profil}
+![](images/author/fadil.png){.foto-profil width=1.5in}
 
-**[Fadilah Al Zidny](https://www.linkedin.com/in/fadilah-al-zidny-2a9a27433)** merupakan mahasiswa Program Studi Sains Data angkatan 2026 di Institut Teknologi Sains Bandung (ITSB). Saat ini, penulis sedang menempuh pendidikan tinggi dengan fokus mempelajari bidang Sains Data, statistika, pemrograman, serta teknologi informasi. Penulis memiliki ketertarikan dalam bidang Data Analytics, Artificial Intelligence (AI), Machine Learning, dan pengolahan data. Dalam mengembangkan kompetensinya, penulis terus mempelajari berbagai bahasa pemrograman, khususnya Python dan Java, serta konsep analisis dan visualisasi data.
+[Fadilah Al Zidny]{.nama-profil}
 
-Selain mengikuti kegiatan akademik, penulis juga terlibat dalam berbagai tugas, proyek perkuliahan, dan kegiatan kolaboratif yang berkaitan dengan penerapan teknologi dan pengolahan data. Penulis memiliki semangat untuk terus mengembangkan kemampuan berpikir kritis, analitis, pemecahan masalah, serta bekerja sama dalam tim. Melalui pendidikan dan pengalaman akademik yang dijalani, penulis berharap dapat menjadi individu yang kompeten dan mampu memberikan kontribusi dalam perkembangan teknologi, khususnya di bidang Sains Data dan pemanfaatan kecerdasan buatan. Beberapa project beliau dapat dilihat di link berikut:[Github](https://github.com/Fazqyyy?tab=repositories)
+[Mahasiswa Sains Data · Institut Teknologi Sains Bandung]{.peran-profil}
+
+Bagi saya, data bukan sekadar deretan angka, melainkan cerita yang menunggu untuk dibaca. Saya tertarik pada *data analytics*, *artificial intelligence*, dan *machine learning*, serta terus mengasah kemampuan lewat Python, Java, dan proyek perkuliahan. Lewat e-book ini, saya ingin membuat statistika terasa lebih dekat, runtut, dan mudah dipahami.
+
+::: {.keahlian}
+[Python]{} [Java]{} [Data Analytics]{} [Machine Learning]{} [Visualisasi Data]{}
+:::
+
+::: {.kontak}
+[[]{.bi .bi-linkedin} LinkedIn](https://www.linkedin.com/in/fadilah-al-zidny-2a9a27433)
+[[]{.bi .bi-github} GitHub](https://github.com/Fazqyyy)
+[[]{.bi .bi-envelope-fill} Email](mailto:fadilahzidny934@gmail.com)
+:::
+:::
 
 ## Ucapan Terima Kasih 
 

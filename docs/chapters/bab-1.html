@@ -212,6 +212,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../references/referensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referensi</span></a>
   </div>
@@ -229,66 +235,52 @@ window.Quarto = {
   <li><a href="#pendahuluan" id="toc-pendahuluan" class="nav-link active" data-scroll-target="#pendahuluan"><span class="header-section-number">1.1</span> Pendahuluan</a></li>
   <li><a href="#tujuan-pembelajaran" id="toc-tujuan-pembelajaran" class="nav-link" data-scroll-target="#tujuan-pembelajaran"><span class="header-section-number">1.2</span> Tujuan Pembelajaran</a></li>
   <li><a href="#peta-alur-belajar" id="toc-peta-alur-belajar" class="nav-link" data-scroll-target="#peta-alur-belajar"><span class="header-section-number">1.3</span> Peta Alur Belajar</a></li>
-  <li><a href="#tiga-distribusi-yang-harus-dibedakan" id="toc-tiga-distribusi-yang-harus-dibedakan" class="nav-link" data-scroll-target="#tiga-distribusi-yang-harus-dibedakan"><span class="header-section-number">2</span> Tiga Distribusi yang Harus Dibedakan</a>
+  <li><a href="#tiga-distribusi-yang-harus-dibedakan" id="toc-tiga-distribusi-yang-harus-dibedakan" class="nav-link" data-scroll-target="#tiga-distribusi-yang-harus-dibedakan"><span class="header-section-number">1.4</span> Tiga Distribusi yang Harus Dibedakan</a>
   <ul class="collapse">
-  <li><a href="#populasi-simulasi" id="toc-populasi-simulasi" class="nav-link" data-scroll-target="#populasi-simulasi"><span class="header-section-number">2.1</span> Populasi Simulasi</a></li>
+  <li><a href="#populasi-simulasi" id="toc-populasi-simulasi" class="nav-link" data-scroll-target="#populasi-simulasi"><span class="header-section-number">1.4.1</span> Populasi Simulasi</a></li>
   </ul></li>
-  <li><a href="#distribusi-sampling-rata-rata-sampel" id="toc-distribusi-sampling-rata-rata-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-rata-rata-sampel"><span class="header-section-number">3</span> Distribusi Sampling Rata-rata Sampel</a>
+  <li><a href="#distribusi-sampling-rata-rata-sampel" id="toc-distribusi-sampling-rata-rata-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-rata-rata-sampel"><span class="header-section-number">1.5</span> Distribusi Sampling Rata-rata Sampel</a>
   <ul class="collapse">
-  <li><a href="#pengaruh-ukuran-sampel" id="toc-pengaruh-ukuran-sampel" class="nav-link" data-scroll-target="#pengaruh-ukuran-sampel"><span class="header-section-number">3.1</span> Pengaruh Ukuran Sampel</a></li>
+  <li><a href="#pengaruh-ukuran-sampel" id="toc-pengaruh-ukuran-sampel" class="nav-link" data-scroll-target="#pengaruh-ukuran-sampel"><span class="header-section-number">1.5.1</span> Pengaruh Ukuran Sampel</a></li>
   </ul></li>
-  <li><a href="#central-limit-theorem-clt" id="toc-central-limit-theorem-clt" class="nav-link" data-scroll-target="#central-limit-theorem-clt"><span class="header-section-number">4</span> Central Limit Theorem (CLT)</a>
+  <li><a href="#central-limit-theorem-clt" id="toc-central-limit-theorem-clt" class="nav-link" data-scroll-target="#central-limit-theorem-clt"><span class="header-section-number">1.6</span> Central Limit Theorem (CLT)</a>
   <ul class="collapse">
-  <li><a href="#demonstrasi-pada-tiga-bentuk-populasi" id="toc-demonstrasi-pada-tiga-bentuk-populasi" class="nav-link" data-scroll-target="#demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">4.1</span> Demonstrasi pada Tiga Bentuk Populasi</a></li>
-  <li><a href="#seberapa-besar-cukup-besar" id="toc-seberapa-besar-cukup-besar" class="nav-link" data-scroll-target="#seberapa-besar-cukup-besar"><span class="header-section-number">4.2</span> Seberapa Besar “Cukup Besar”?</a></li>
-  <li><a href="#menghitung-peluang-dengan-clt" id="toc-menghitung-peluang-dengan-clt" class="nav-link" data-scroll-target="#menghitung-peluang-dengan-clt"><span class="header-section-number">4.3</span> Menghitung Peluang dengan CLT</a></li>
+  <li><a href="#demonstrasi-pada-tiga-bentuk-populasi" id="toc-demonstrasi-pada-tiga-bentuk-populasi" class="nav-link" data-scroll-target="#demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">1.6.1</span> Demonstrasi pada Tiga Bentuk Populasi</a></li>
+  <li><a href="#seberapa-besar-cukup-besar" id="toc-seberapa-besar-cukup-besar" class="nav-link" data-scroll-target="#seberapa-besar-cukup-besar"><span class="header-section-number">1.6.2</span> Seberapa Besar “Cukup Besar”?</a></li>
+  <li><a href="#menghitung-peluang-dengan-clt" id="toc-menghitung-peluang-dengan-clt" class="nav-link" data-scroll-target="#menghitung-peluang-dengan-clt"><span class="header-section-number">1.6.3</span> Menghitung Peluang dengan CLT</a></li>
   </ul></li>
-  <li><a href="#distribusi-sampling-proporsi-sampel" id="toc-distribusi-sampling-proporsi-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-proporsi-sampel"><span class="header-section-number">5</span> Distribusi Sampling Proporsi Sampel</a></li>
-  <li><a href="#standard-error" id="toc-standard-error" class="nav-link" data-scroll-target="#standard-error"><span class="header-section-number">6</span> Standard Error</a>
+  <li><a href="#distribusi-sampling-proporsi-sampel" id="toc-distribusi-sampling-proporsi-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-proporsi-sampel"><span class="header-section-number">1.7</span> Distribusi Sampling Proporsi Sampel</a></li>
+  <li><a href="#standard-error" id="toc-standard-error" class="nav-link" data-scroll-target="#standard-error"><span class="header-section-number">1.8</span> Standard Error</a>
   <ul class="collapse">
-  <li><a href="#standard-error-vs-simpangan-baku" id="toc-standard-error-vs-simpangan-baku" class="nav-link" data-scroll-target="#standard-error-vs-simpangan-baku"><span class="header-section-number">6.1</span> Standard Error vs Simpangan Baku</a></li>
-  <li><a href="#hukum-akar-kuadrat" id="toc-hukum-akar-kuadrat" class="nav-link" data-scroll-target="#hukum-akar-kuadrat"><span class="header-section-number">6.2</span> Hukum Akar Kuadrat</a></li>
+  <li><a href="#standard-error-vs-simpangan-baku" id="toc-standard-error-vs-simpangan-baku" class="nav-link" data-scroll-target="#standard-error-vs-simpangan-baku"><span class="header-section-number">1.8.1</span> Standard Error vs Simpangan Baku</a></li>
+  <li><a href="#hukum-akar-kuadrat" id="toc-hukum-akar-kuadrat" class="nav-link" data-scroll-target="#hukum-akar-kuadrat"><span class="header-section-number">1.8.2</span> Hukum Akar Kuadrat</a></li>
   </ul></li>
-  <li><a href="#estimasi" id="toc-estimasi" class="nav-link" data-scroll-target="#estimasi"><span class="header-section-number">7</span> Estimasi</a>
+  <li><a href="#estimasi" id="toc-estimasi" class="nav-link" data-scroll-target="#estimasi"><span class="header-section-number">1.9</span> Estimasi</a>
   <ul class="collapse">
-  <li><a href="#point-estimate" id="toc-point-estimate" class="nav-link" data-scroll-target="#point-estimate"><span class="header-section-number">7.1</span> Point Estimate</a></li>
-  <li><a href="#confidence-interval-selang-kepercayaan" id="toc-confidence-interval-selang-kepercayaan" class="nav-link" data-scroll-target="#confidence-interval-selang-kepercayaan"><span class="header-section-number">7.2</span> Confidence Interval (Selang Kepercayaan)</a>
+  <li><a href="#point-estimate" id="toc-point-estimate" class="nav-link" data-scroll-target="#point-estimate"><span class="header-section-number">1.9.1</span> Point Estimate</a></li>
+  <li><a href="#confidence-interval-selang-kepercayaan" id="toc-confidence-interval-selang-kepercayaan" class="nav-link" data-scroll-target="#confidence-interval-selang-kepercayaan"><span class="header-section-number">1.9.2</span> Confidence Interval (Selang Kepercayaan)</a></li>
+  <li><a href="#menafsirkan-selang-kepercayaan-dengan-benar" id="toc-menafsirkan-selang-kepercayaan-dengan-benar" class="nav-link" data-scroll-target="#menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">1.9.3</span> Menafsirkan Selang Kepercayaan dengan Benar</a></li>
+  <li><a href="#faktor-yang-memengaruhi-lebar-selang" id="toc-faktor-yang-memengaruhi-lebar-selang" class="nav-link" data-scroll-target="#faktor-yang-memengaruhi-lebar-selang"><span class="header-section-number">1.9.4</span> Faktor yang Memengaruhi Lebar Selang</a></li>
+  </ul></li>
+  <li><a href="#menentukan-ukuran-sampel" id="toc-menentukan-ukuran-sampel" class="nav-link" data-scroll-target="#menentukan-ukuran-sampel"><span class="header-section-number">1.10</span> Menentukan Ukuran Sampel</a></li>
+  <li><a href="#studi-kasus-komprehensif-survei-adopsi-qris-umkm" id="toc-studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">1.11</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</a>
   <ul class="collapse">
-  <li><a href="#ci-untuk-mean-sigma-diketahui-z" id="toc-ci-untuk-mean-sigma-diketahui-z" class="nav-link" data-scroll-target="#ci-untuk-mean-sigma-diketahui-z"><span class="header-section-number">7.2.1</span> CI untuk Mean, <span class="math inline">\(\sigma\)</span> Diketahui (z)</a></li>
-  <li><a href="#ci-untuk-mean-sigma-tidak-diketahui-t" id="toc-ci-untuk-mean-sigma-tidak-diketahui-t" class="nav-link" data-scroll-target="#ci-untuk-mean-sigma-tidak-diketahui-t"><span class="header-section-number">7.2.2</span> CI untuk Mean, <span class="math inline">\(\sigma\)</span> Tidak Diketahui (t)</a></li>
-  <li><a href="#contoh-perhitungan" id="toc-contoh-perhitungan" class="nav-link" data-scroll-target="#contoh-perhitungan"><span class="header-section-number">7.2.3</span> Contoh Perhitungan</a></li>
-  <li><a href="#ci-untuk-proporsi" id="toc-ci-untuk-proporsi" class="nav-link" data-scroll-target="#ci-untuk-proporsi"><span class="header-section-number">7.2.4</span> CI untuk Proporsi</a></li>
+  <li><a href="#langkah-1-estimasi-proporsi" id="toc-langkah-1-estimasi-proporsi" class="nav-link" data-scroll-target="#langkah-1-estimasi-proporsi"><span class="header-section-number">1.11.1</span> Langkah 1: Estimasi Proporsi</a></li>
+  <li><a href="#langkah-2-estimasi-rata-rata-nilai-transaksi" id="toc-langkah-2-estimasi-rata-rata-nilai-transaksi" class="nav-link" data-scroll-target="#langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">1.11.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</a></li>
+  <li><a href="#langkah-3-apakah-clt-dapat-diandalkan-di-sini" id="toc-langkah-3-apakah-clt-dapat-diandalkan-di-sini" class="nav-link" data-scroll-target="#langkah-3-apakah-clt-dapat-diandalkan-di-sini"><span class="header-section-number">1.11.3</span> Langkah 3: Apakah CLT Dapat Diandalkan di Sini?</a></li>
+  <li><a href="#langkah-4-merencanakan-survei-lanjutan" id="toc-langkah-4-merencanakan-survei-lanjutan" class="nav-link" data-scroll-target="#langkah-4-merencanakan-survei-lanjutan"><span class="header-section-number">1.11.4</span> Langkah 4: Merencanakan Survei Lanjutan</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">1.11.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
   </ul></li>
-  <li><a href="#menafsirkan-selang-kepercayaan-dengan-benar" id="toc-menafsirkan-selang-kepercayaan-dengan-benar" class="nav-link" data-scroll-target="#menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">7.3</span> Menafsirkan Selang Kepercayaan dengan Benar</a></li>
-  <li><a href="#faktor-yang-memengaruhi-lebar-selang" id="toc-faktor-yang-memengaruhi-lebar-selang" class="nav-link" data-scroll-target="#faktor-yang-memengaruhi-lebar-selang"><span class="header-section-number">7.4</span> Faktor yang Memengaruhi Lebar Selang</a></li>
-  </ul></li>
-  <li><a href="#menentukan-ukuran-sampel" id="toc-menentukan-ukuran-sampel" class="nav-link" data-scroll-target="#menentukan-ukuran-sampel"><span class="header-section-number">8</span> Menentukan Ukuran Sampel</a></li>
-  <li><a href="#studi-kasus-komprehensif-survei-adopsi-qris-umkm" id="toc-studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">9</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</a>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">1.12</span> Latihan Mandiri</a>
   <ul class="collapse">
-  <li><a href="#langkah-1-estimasi-proporsi" id="toc-langkah-1-estimasi-proporsi" class="nav-link" data-scroll-target="#langkah-1-estimasi-proporsi"><span class="header-section-number">9.1</span> Langkah 1: Estimasi Proporsi</a></li>
-  <li><a href="#langkah-2-estimasi-rata-rata-nilai-transaksi" id="toc-langkah-2-estimasi-rata-rata-nilai-transaksi" class="nav-link" data-scroll-target="#langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">9.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</a></li>
-  <li><a href="#langkah-3-apakah-clt-dapat-diandalkan-di-sini" id="toc-langkah-3-apakah-clt-dapat-diandalkan-di-sini" class="nav-link" data-scroll-target="#langkah-3-apakah-clt-dapat-diandalkan-di-sini"><span class="header-section-number">9.3</span> Langkah 3: Apakah CLT Dapat Diandalkan di Sini?</a></li>
-  <li><a href="#langkah-4-merencanakan-survei-lanjutan" id="toc-langkah-4-merencanakan-survei-lanjutan" class="nav-link" data-scroll-target="#langkah-4-merencanakan-survei-lanjutan"><span class="header-section-number">9.4</span> Langkah 4: Merencanakan Survei Lanjutan</a></li>
-  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  <li><a href="#latihan-utama-berat-kemasan-kopi-bubuk" id="toc-latihan-utama-berat-kemasan-kopi-bubuk" class="nav-link" data-scroll-target="#latihan-utama-berat-kemasan-kopi-bubuk"><span class="header-section-number">1.12.1</span> Latihan Utama: Berat Kemasan Kopi Bubuk</a></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">1.12.2</span> Latihan Tambahan (Self-Check)</a></li>
   </ul></li>
-  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">10</span> Latihan Mandiri</a>
-  <ul class="collapse">
-  <li><a href="#latihan-utama-berat-kemasan-kopi-bubuk" id="toc-latihan-utama-berat-kemasan-kopi-bubuk" class="nav-link" data-scroll-target="#latihan-utama-berat-kemasan-kopi-bubuk"><span class="header-section-number">10.1</span> Latihan Utama: Berat Kemasan Kopi Bubuk</a>
-  <ul class="collapse">
-  <li><a href="#tugas-1-hitung-se-dan-jelaskan-maknanya" id="toc-tugas-1-hitung-se-dan-jelaskan-maknanya" class="nav-link" data-scroll-target="#tugas-1-hitung-se-dan-jelaskan-maknanya"><span class="header-section-number">10.1.1</span> Tugas 1: Hitung SE dan jelaskan maknanya</a></li>
-  <li><a href="#tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram" id="toc-tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram" class="nav-link" data-scroll-target="#tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram"><span class="header-section-number">10.1.2</span> Tugas 2: Jika mesin bekerja benar (<span class="math inline">\(\mu = 250\)</span>), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?</a></li>
-  <li><a href="#tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui" id="toc-tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui" class="nav-link" data-scroll-target="#tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui"><span class="header-section-number">10.1.3</span> Tugas 3: Hitung CI 95% untuk rata-rata berat (<span class="math inline">\(\sigma\)</span> diketahui)</a></li>
-  <li><a href="#tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t" id="toc-tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t" class="nav-link" data-scroll-target="#tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t"><span class="header-section-number">10.1.4</span> Tugas 4: Hitung CI 95% jika <span class="math inline">\(\sigma\)</span> dianggap tidak diketahui (t)</a></li>
-  <li><a href="#tugas-5-tafsirkan-hasilnya" id="toc-tugas-5-tafsirkan-hasilnya" class="nav-link" data-scroll-target="#tugas-5-tafsirkan-hasilnya"><span class="header-section-number">10.1.5</span> Tugas 5: Tafsirkan hasilnya</a></li>
-  <li><a href="#tugas-6-tantangan-ukuran-sampel" id="toc-tugas-6-tantangan-ukuran-sampel" class="nav-link" data-scroll-target="#tugas-6-tantangan-ukuran-sampel"><span class="header-section-number">10.1.6</span> Tugas 6 (Tantangan): Ukuran sampel</a></li>
-  </ul></li>
-  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">10.2</span> Latihan Tambahan (Self-Check)</a></li>
-  </ul></li>
-  <li><a href="#kesalahan-umum-dalam-sampling-distribution-dan-estimasi" id="toc-kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-sampling-distribution-dan-estimasi"><span class="header-section-number">11</span> Kesalahan Umum dalam Sampling Distribution dan Estimasi</a></li>
-  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">12</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
-  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">13</span> Glosarium Istilah</a></li>
-  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">14</span> Rangkuman dan Kesimpulan</a></li>
-  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">15</span> Referensi Pendukung</a></li>
+  <li><a href="#kesalahan-umum-dalam-sampling-distribution-dan-estimasi" id="toc-kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-sampling-distribution-dan-estimasi"><span class="header-section-number">1.13</span> Kesalahan Umum dalam Sampling Distribution dan Estimasi</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">1.14</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">1.15</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">1.16</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">1.17</span> Referensi Pendukung</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Fazqyyy/E-Book-Statistika/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/Fazqyyy/E-Book-Statistika/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -398,8 +390,8 @@ window.Quarto = {
 <p>Praktikum ini hanya menggunakan <strong>base R</strong> (tidak memerlukan instalasi paket tambahan).</p>
 <hr>
 </section>
-<section id="tiga-distribusi-yang-harus-dibedakan" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Tiga Distribusi yang Harus Dibedakan</h1>
+<section id="tiga-distribusi-yang-harus-dibedakan" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="tiga-distribusi-yang-harus-dibedakan"><span class="header-section-number">1.4</span> Tiga Distribusi yang Harus Dibedakan</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 28%">
@@ -437,8 +429,8 @@ window.Quarto = {
 </tbody>
 </table>
 <p>Distribusi sampling adalah konsep <strong>teoretis</strong>: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat “melihatnya”.</p>
-<section id="populasi-simulasi" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="populasi-simulasi"><span class="header-section-number">2.1</span> Populasi Simulasi</h2>
+<section id="populasi-simulasi" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="populasi-simulasi"><span class="header-section-number">1.4.1</span> Populasi Simulasi</h3>
 <p>Kita memakai populasi 20.000 mahasiswa dengan variabel waktu layar harian (jam) yang menjulur kanan – bentuk yang sengaja dipilih jauh dari lonceng.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">909</span>)</span>
@@ -450,6 +442,27 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>        N        mu     sigma 
 20000.000     5.010     3.551 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(909)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>N &lt;- 20000</code> : menyimpan nilai tersebut ke variabel <code>N</code>.</li>
+<li><code>round(rgamma(N, shape = 2, rate = 0.4), 2)</code> : membulatkan angka.</li>
+<li><code>rgamma(N, shape = 2, rate = 0.4)</code> : membuat data acak berdistribusi gamma (menjulur ke kanan).</li>
+<li><code>mean(populasi)</code> : menghitung rata-rata.</li>
+<li><code>sqrt(mean((populasi - mu)^2))</code> : menghitung akar kuadrat.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>set.seed()</code> mengunci bilangan acak agar hasilnya bisa diulang. <code>rgamma()</code> membuat populasi buatan berisi 20.000 nilai yang menjulur ke kanan. Setelah itu dihitung rata-rata populasi (<code>mu</code>) dan simpangan baku populasi (<code>sigma</code>), yang dipakai sebagai “nilai sebenarnya”.</p>
 </div>
 </div>
 <div class="cell">
@@ -473,12 +486,33 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(1)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>sample(populasi, 40)</code> : mengambil sampel acak.</li>
+<li><code>replicate(10000, mean(sample(populasi, 40)))</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>mean(sample(populasi, 40))</code> : menghitung rata-rata.</li>
+<li><code>par(mfrow = c(1, 3))</code> : mengatur tata letak dan margin grafik.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>sample()</code> mengambil satu sampel 40 orang, sedangkan <code>replicate()</code> mengulang pengambilan sampel 10.000 kali dan mencatat rata-ratanya. <code>par(mfrow = c(1, 3))</code> menaruh tiga histogram berdampingan: populasi, satu sampel, dan distribusi rata-rata sampel. Perhatikan lebar histogram ketiga yang jauh lebih sempit.</p>
+</div>
+</div>
 <p>Populasi dan satu sampel sama-sama menjulur kanan, tetapi <strong>distribusi rata-rata sampel</strong> jauh lebih sempit dan hampir berbentuk lonceng. Inilah inti pertemuan ini.</p>
 <hr>
 </section>
 </section>
-<section id="distribusi-sampling-rata-rata-sampel" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Distribusi Sampling Rata-rata Sampel</h1>
+<section id="distribusi-sampling-rata-rata-sampel" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="distribusi-sampling-rata-rata-sampel"><span class="header-section-number">1.5</span> Distribusi Sampling Rata-rata Sampel</h2>
 <p>Untuk sampel acak berukuran <span class="math inline">\(n\)</span> dari populasi dengan mean <span class="math inline">\(\mu\)</span> dan simpangan baku <span class="math inline">\(\sigma\)</span>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -542,6 +576,27 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>round(c(mu, sigma / sqrt(40)), 4)</code> : membulatkan angka.</li>
+<li><code>sqrt(40)</code> : menghitung akar kuadrat.</li>
+<li><code>mean(banyak_rata)</code> : menghitung rata-rata.</li>
+<li><code>sd(banyak_rata)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>kable()</code> menyusun tabel pembanding. Kolom teori memakai <span class="math inline">\(\mu\)</span> dan <span class="math inline">\(\sigma/\sqrt{40}\)</span>, kolom simulasi memakai rata-rata dan simpangan baku dari 10.000 rata-rata sampel. Dua kolom yang berdekatan berarti teorinya terbukti pada data ini.</p>
+</div>
+</div>
 <p>Hasil simulasi hampir persis sama dengan teori.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -556,8 +611,8 @@ window.Quarto = {
 <p>Rumus <span class="math inline">\(\sigma/\sqrt{n}\)</span> mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor <span class="math inline">\(\sqrt{\dfrac{N-n}{N-1}}\)</span>. Pada contoh ini <span class="math inline">\(n/N = 0{,}2\%\)</span>, sehingga koreksi dapat diabaikan.</p>
 </div>
 </div>
-<section id="pengaruh-ukuran-sampel" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="pengaruh-ukuran-sampel"><span class="header-section-number">3.1</span> Pengaruh Ukuran Sampel</h2>
+<section id="pengaruh-ukuran-sampel" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="pengaruh-ukuran-sampel"><span class="header-section-number">1.5.1</span> Pengaruh Ukuran Sampel</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>n_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">80</span>)</span>
@@ -579,12 +634,35 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(2)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>replicate(5000, mean(sample(populasi, nn)))</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>mean(sample(populasi, nn))</code> : menghitung rata-rata.</li>
+<li><code>sample(populasi, nn)</code> : mengambil sampel acak.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>curve(...)</code> : menggambar kurva dari sebuah rumus.</li>
+<li><code>dnorm(x, mu, sigma / sqrt(nn))</code> : tinggi kurva distribusi normal.</li>
+<li><code>abline(v = mu, lty = 2)</code> : menambah garis lurus bantu pada grafik.</li>
+</ul>
+<p><strong>Tujuan:</strong> Perulangan <code>for</code> membuat simulasi untuk <span class="math inline">\(n = 5, 20, 80\)</span>. <code>dnorm()</code> di dalam <code>curve()</code> menggambar kurva normal teoretis di atas histogram, dan garis putus-putus menandai <span class="math inline">\(\mu\)</span>.</p>
+</div>
+</div>
 <p>Kurva merah adalah distribusi normal dengan mean <span class="math inline">\(\mu\)</span> dan SD <span class="math inline">\(\sigma/\sqrt{n}\)</span>. Semakin besar <span class="math inline">\(n\)</span>: (1) distribusi semakin sempit, dan (2) bentuknya semakin mendekati normal meskipun populasinya menjulur kanan.</p>
 <hr>
 </section>
 </section>
-<section id="central-limit-theorem-clt" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Central Limit Theorem (CLT)</h1>
+<section id="central-limit-theorem-clt" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="central-limit-theorem-clt"><span class="header-section-number">1.6</span> Central Limit Theorem (CLT)</h2>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -600,8 +678,8 @@ window.Quarto = {
 </div>
 </div>
 <p>CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial – bukan karena data selalu normal, tetapi karena <strong>rata-rata</strong> dari data cenderung normal.</p>
-<section id="demonstrasi-pada-tiga-bentuk-populasi" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">4.1</span> Demonstrasi pada Tiga Bentuk Populasi</h2>
+<section id="demonstrasi-pada-tiga-bentuk-populasi" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">1.6.1</span> Demonstrasi pada Tiga Bentuk Populasi</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>pop_bentuk <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
@@ -632,10 +710,33 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(3)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>runif(20000, 0, 10)</code> : membuat data acak berdistribusi seragam.</li>
+<li><code>rexp(20000, rate = 0.5)</code> : membuat data acak berdistribusi eksponensial (menjulur ke kanan).</li>
+<li><code>rnorm(10000, 2, 0.8)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>replicate(...)</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>mean(sample(pop_bentuk[[nama]], nn))</code> : menghitung rata-rata.</li>
+<li><code>sample(pop_bentuk[[nama]], nn)</code> : mengambil sampel acak.</li>
+</ul>
+<p><strong>Tujuan:</strong> Tiga populasi berbentuk berbeda dibuat dengan <code>runif()</code> (seragam), <code>rexp()</code> (menjulur), dan dua <code>rnorm()</code> (bimodal). Baris pertama grafik menampilkan populasi asli, baris berikutnya distribusi rata-rata sampel. Amati bentuknya yang makin menyerupai lonceng saat <span class="math inline">\(n\)</span> membesar.</p>
+</div>
+</div>
 <p>Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling <span class="math inline">\(\bar{x}\)</span> untuk <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(5\)</span>, dan <span class="math inline">\(30\)</span>. Populasi <strong>seragam</strong> sudah tampak lonceng pada <span class="math inline">\(n = 5\)</span>; populasi <strong>bimodal</strong> masih bergelombang pada <span class="math inline">\(n = 2\)</span> tetapi lonceng pada <span class="math inline">\(n = 30\)</span>; populasi <strong>menjulur kanan</strong> membutuhkan <span class="math inline">\(n\)</span> terbesar untuk menghilangkan kemencengannya.</p>
 </section>
-<section id="seberapa-besar-cukup-besar" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="seberapa-besar-cukup-besar"><span class="header-section-number">4.2</span> Seberapa Besar “Cukup Besar”?</h2>
+<section id="seberapa-besar-cukup-besar" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="seberapa-besar-cukup-besar"><span class="header-section-number">1.6.2</span> Seberapa Besar “Cukup Besar”?</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -677,10 +778,33 @@ window.Quarto = {
 5 100            0.170</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>mean(x)</code> : menghitung rata-rata.</li>
+<li><code>set.seed(4)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>sapply(...)</code> : menjalankan fungsi pada setiap elemen, hasilnya diringkas.</li>
+<li><code>skew(...)</code> : fungsi buatan untuk mengukur kemencengan.</li>
+<li><code>replicate(5000, mean(sample(populasi, nn)))</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>sample(populasi, nn)</code> : mengambil sampel acak.</li>
+</ul>
+<p><strong>Tujuan:</strong> Fungsi <code>skew()</code> menghitung kemencengan: nilai 0 berarti simetris. <code>sapply()</code> menjalankan simulasi untuk beberapa ukuran sampel, sehingga terlihat angka kemencengan mengecil seiring bertambahnya <span class="math inline">\(n\)</span>.</p>
+</div>
+</div>
 <p>Kemencengan distribusi <span class="math inline">\(\bar{x}\)</span> menyusut kira-kira sebanding dengan <span class="math inline">\(1/\sqrt{n}\)</span>.</p>
 </section>
-<section id="menghitung-peluang-dengan-clt" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="menghitung-peluang-dengan-clt"><span class="header-section-number">4.3</span> Menghitung Peluang dengan CLT</h2>
+<section id="menghitung-peluang-dengan-clt" class="level3" data-number="1.6.3">
+<h3 data-number="1.6.3" class="anchored" data-anchor-id="menghitung-peluang-dengan-clt"><span class="header-section-number">1.6.3</span> Menghitung Peluang dengan CLT</h3>
 <p><strong>Contoh:</strong> Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?</p>
 <p><span class="math display">\[z = \frac{\bar{x} - \mu}{\sigma/\sqrt{n}} \qquad P(\bar{x} &gt; 5{,}5) = P(Z &gt; z)\]</span></p>
 <div class="cell">
@@ -694,6 +818,26 @@ window.Quarto = {
           0.5615           0.8730           0.1913           0.1803 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>sqrt(40)</code> : menghitung akar kuadrat.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>round(se40, 4)</code> : membulatkan angka.</li>
+<li><code>pnorm(z_55)</code> : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.</li>
+<li><code>mean(banyak_rata &gt; 5.5)</code> : menghitung rata-rata.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>se40</code> adalah standard error untuk <span class="math inline">\(n = 40\)</span>. Nilai 5,5 diubah menjadi skor z, lalu <code>1 - pnorm()</code> memberi peluang di sebelah kanannya. Hasil teori dibandingkan dengan proporsi dari simulasi.</p>
+</div>
+</div>
 <p>Perbandingan: peluang <strong>seorang</strong> mahasiswa (bukan rata-rata 40 orang) memiliki waktu layar di atas 5,5 jam jauh lebih besar:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(populasi <span class="sc">&gt;</span> <span class="fl">5.5</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -701,12 +845,28 @@ window.Quarto = {
 <pre><code>[1] 0.35175</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>mean(populasi &gt; 5.5)</code> : menghitung rata-rata.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>populasi &gt; 5.5</code> menghasilkan <code>TRUE</code> atau <code>FALSE</code> untuk tiap individu, dan <code>mean()</code> mengubahnya menjadi proporsi. Ini peluang untuk <strong>satu orang</strong>, bukan untuk rata-rata 40 orang.</p>
+</div>
+</div>
 <p>Individu sangat bervariasi, tetapi rata-rata dari banyak individu jauh lebih stabil.</p>
 <hr>
 </section>
 </section>
-<section id="distribusi-sampling-proporsi-sampel" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Distribusi Sampling Proporsi Sampel</h1>
+<section id="distribusi-sampling-proporsi-sampel" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="distribusi-sampling-proporsi-sampel"><span class="header-section-number">1.7</span> Distribusi Sampling Proporsi Sampel</h2>
 <p>Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel <span class="math inline">\(\hat{p} = x/n\)</span>.</p>
 <table class="caption-top table">
 <thead>
@@ -751,13 +911,36 @@ window.Quarto = {
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>p_benar &lt;- 0.08 # misalnya 8% mahasiswa pernah terlambat membayar UKT</code> : menyimpan nilai tersebut ke variabel <code>p_benar</code>.</li>
+<li><code>set.seed(5)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>rbinom(5000, size = nn, prob = p_benar)</code> : membuat data acak binomial, yaitu banyaknya “sukses”.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>seq(-0.005, 0.4, by = 0.01)</code> : membuat deretan angka berjarak teratur.</li>
+<li><code>curve(...)</code> : menggambar kurva dari sebuah rumus.</li>
+<li><code>dnorm(...)</code> : tinggi kurva distribusi normal.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>rbinom()</code> mensimulasikan banyaknya “ya” dari <span class="math inline">\(n\)</span> responden, lalu dibagi <span class="math inline">\(n\)</span> menjadi proporsi sampel. Kurva merah adalah pendekatan normal, yang baru cocok jika <span class="math inline">\(np\)</span> dan <span class="math inline">\(n(1-p)\)</span> cukup besar.</p>
+</div>
+</div>
 <p>Dengan <span class="math inline">\(n = 20\)</span> (<span class="math inline">\(np = 1{,}6\)</span>), distribusi <span class="math inline">\(\hat{p}\)</span> sangat menceng dan “berbatang” – pendekatan normal buruk. Dengan <span class="math inline">\(n = 300\)</span> (<span class="math inline">\(np = 24\)</span>), pendekatan normal sangat baik.</p>
 <hr>
 </section>
-<section id="standard-error" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Standard Error</h1>
-<section id="standard-error-vs-simpangan-baku" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="standard-error-vs-simpangan-baku"><span class="header-section-number">6.1</span> Standard Error vs Simpangan Baku</h2>
+<section id="standard-error" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="standard-error"><span class="header-section-number">1.8</span> Standard Error</h2>
+<p>Standard error (SE) mengukur seberapa jauh sebuah statistik sampel biasanya meleset dari nilai populasi. Bagian ini membedakannya dari simpangan baku dan menunjukkan bagaimana SE mengecil saat sampel diperbesar.</p>
+<section id="standard-error-vs-simpangan-baku" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="standard-error-vs-simpangan-baku"><span class="header-section-number">1.8.1</span> Standard Error vs Simpangan Baku</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -839,9 +1022,32 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(6)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+<li><code>sapply(...)</code> : menjalankan fungsi pada setiap elemen, hasilnya diringkas.</li>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>replicate(...)</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>sample(populasi, nn)</code> : mengambil sampel acak.</li>
+<li><code>sd(s)</code> : menghitung simpangan baku.</li>
+<li><code>mean(hasil[1, ])</code> : menghitung rata-rata.</li>
+</ul>
+<p><strong>Tujuan:</strong> Untuk setiap <span class="math inline">\(n\)</span>, diambil 2.000 sampel lalu dirata-ratakan SD sampel dan SE taksirannya. Bacaannya: SD menggambarkan sebaran data sehingga relatif tetap, sedangkan SE menggambarkan ketelitian rata-rata sehingga mengecil.</p>
+</div>
+</div>
 </section>
-<section id="hukum-akar-kuadrat" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="hukum-akar-kuadrat"><span class="header-section-number">6.2</span> Hukum Akar Kuadrat</h2>
+<section id="hukum-akar-kuadrat" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="hukum-akar-kuadrat"><span class="header-section-number">1.8.2</span> Hukum Akar Kuadrat</h3>
 <p>Karena <span class="math inline">\(SE \propto 1/\sqrt{n}\)</span>, untuk <strong>membagi dua SE dibutuhkan sampel empat kali lipat</strong>. Presisi semakin mahal: menambah <span class="math inline">\(n\)</span> dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">1000</span></span>
@@ -859,13 +1065,35 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>n_seq &lt;- 10:1000</code> : menyimpan nilai tersebut ke variabel <code>n_seq</code>.</li>
+<li><code>plot(...)</code> : membuat grafik.</li>
+<li><code>sqrt(n_seq)</code> : menghitung akar kuadrat.</li>
+<li><code>points(...)</code> : menambah titik pada grafik.</li>
+<li><code>text(...)</code> : menulis keterangan pada grafik.</li>
+<li><code>paste0(...)</code> : menggabungkan teks dan angka tanpa spasi.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>plot(..., type = "l")</code> menggambar garis SE terhadap ukuran sampel. <code>points()</code> dan <code>text()</code> menandai <span class="math inline">\(n = 100\)</span> dan <span class="math inline">\(n = 400\)</span> untuk menunjukkan bahwa sampel empat kali lipat membuat SE menjadi separuh.</p>
+</div>
+</div>
 <hr>
 </section>
 </section>
-<section id="estimasi" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Estimasi</h1>
-<section id="point-estimate" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="point-estimate"><span class="header-section-number">7.1</span> Point Estimate</h2>
+<section id="estimasi" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="estimasi"><span class="header-section-number">1.9</span> Estimasi</h2>
+<p>Estimasi adalah cara menaksir parameter populasi dari data sampel. Ada dua bentuk: taksiran berupa satu angka (<em>point estimate</em>) dan taksiran berupa rentang (<em>confidence interval</em>).</p>
+<section id="point-estimate" class="level3" data-number="1.9.1">
+<h3 data-number="1.9.1" class="anchored" data-anchor-id="point-estimate"><span class="header-section-number">1.9.1</span> Point Estimate</h3>
 <p><em>Point estimate</em> adalah <strong>satu angka</strong> yang menaksir parameter.</p>
 <table class="caption-top table">
 <thead>
@@ -900,12 +1128,12 @@ window.Quarto = {
 </table>
 <p>Kelemahan point estimate: hampir pasti tidak tepat sama dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.</p>
 </section>
-<section id="confidence-interval-selang-kepercayaan" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">7.2</span> Confidence Interval (Selang Kepercayaan)</h2>
+<section id="confidence-interval-selang-kepercayaan" class="level3" data-number="1.9.2">
+<h3 data-number="1.9.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">1.9.2</span> Confidence Interval (Selang Kepercayaan)</h3>
 <p>Selang kepercayaan memberikan rentang nilai yang masuk akal bagi parameter:</p>
 <p><span class="math display">\[\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}\]</span></p>
-<section id="ci-untuk-mean-sigma-diketahui-z" class="level3" data-number="7.2.1">
-<h3 data-number="7.2.1" class="anchored" data-anchor-id="ci-untuk-mean-sigma-diketahui-z"><span class="header-section-number">7.2.1</span> CI untuk Mean, <span class="math inline">\(\sigma\)</span> Diketahui (z)</h3>
+<section id="ci-untuk-mean-sigma-diketahui-z" class="level4">
+<h4 class="anchored" data-anchor-id="ci-untuk-mean-sigma-diketahui-z">CI untuk Mean, <span class="math inline">\(\sigma\)</span> Diketahui (z)</h4>
 <p><span class="math display">\[\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\]</span></p>
 <table class="caption-top table">
 <thead>
@@ -939,9 +1167,27 @@ window.Quarto = {
 <pre><code>[1] 1.645 1.960 2.576</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(qnorm(c(0.95, 0.975, 0.995)), 3)</code> : membulatkan angka.</li>
+<li><code>qnorm(c(0.95, 0.975, 0.995))</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>c(0.95, 0.975, 0.995)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>qnorm()</code> mencari nilai z dari sebuah peluang kumulatif. Angka 0,95, 0,975, dan 0,995 dipakai untuk tingkat kepercayaan 90%, 95%, dan 99%.</p>
+</div>
+</div>
 </section>
-<section id="ci-untuk-mean-sigma-tidak-diketahui-t" class="level3" data-number="7.2.2">
-<h3 data-number="7.2.2" class="anchored" data-anchor-id="ci-untuk-mean-sigma-tidak-diketahui-t"><span class="header-section-number">7.2.2</span> CI untuk Mean, <span class="math inline">\(\sigma\)</span> Tidak Diketahui (t)</h3>
+<section id="ci-untuk-mean-sigma-tidak-diketahui-t" class="level4">
+<h4 class="anchored" data-anchor-id="ci-untuk-mean-sigma-tidak-diketahui-t">CI untuk Mean, <span class="math inline">\(\sigma\)</span> Tidak Diketahui (t)</h4>
 <p>Dalam praktik <span class="math inline">\(\sigma\)</span> hampir tidak pernah diketahui dan diganti <span class="math inline">\(s\)</span>. Penggantian ini menambah ketidakpastian, sehingga nilai kritis diambil dari <strong>distribusi t</strong> dengan derajat bebas <span class="math inline">\(df = n - 1\)</span>:</p>
 <p><span class="math display">\[\bar{x} \pm t_{\alpha/2,\, n-1}\frac{s}{\sqrt{n}}\]</span></p>
 <div class="cell">
@@ -959,6 +1205,26 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>curve(...)</code> : menggambar kurva dari sebuah rumus.</li>
+<li><code>dnorm(x)</code> : tinggi kurva distribusi normal.</li>
+<li><code>dt(x, df = 3)</code> : tinggi kurva distribusi t.</li>
+<li><code>legend(...)</code> : menambah keterangan warna atau garis.</li>
+<li><code>c(1, 2, 3)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>dnorm()</code> adalah kurva normal baku, <code>dt()</code> adalah kurva distribusi t. Dengan derajat bebas (df) kecil, ekornya lebih tebal; saat df membesar, kurva t mendekati normal.</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">df =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">29</span>, <span class="dv">99</span>, <span class="cn">Inf</span>),</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">t_kritis_95 =</span> <span class="fu">round</span>(<span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">29</span>, <span class="dv">99</span>, <span class="cn">Inf</span>)), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -971,10 +1237,29 @@ window.Quarto = {
 5 Inf       1.960</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>c(4, 9, 29, 99, Inf)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>round(...)</code> : membulatkan angka.</li>
+<li><code>qt(0.975, df = c(4, 9, 29, 99, Inf))</code> : nilai kritis distribusi t.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>qt()</code> mencari nilai kritis t untuk beberapa derajat bebas. <code>df = Inf</code> setara dengan distribusi normal.</p>
+</div>
+</div>
 <p>Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang lebih lebar, “hukuman” karena menaksir <span class="math inline">\(\sigma\)</span>). Saat <span class="math inline">\(n\)</span> membesar, distribusi t mendekati normal. Distribusi t dibahas lebih dalam pada Pertemuan 11.</p>
 </section>
-<section id="contoh-perhitungan" class="level3" data-number="7.2.3">
-<h3 data-number="7.2.3" class="anchored" data-anchor-id="contoh-perhitungan"><span class="header-section-number">7.2.3</span> Contoh Perhitungan</h3>
+<section id="contoh-perhitungan" class="level4">
+<h4 class="anchored" data-anchor-id="contoh-perhitungan">Contoh Perhitungan</h4>
 <p>Satu sampel 40 mahasiswa (<code>satu_sampel</code>) dipakai untuk menaksir rata-rata waktu layar seluruh mahasiswa.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(satu_sampel); xbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(satu_sampel); s <span class="ot">&lt;-</span> <span class="fu">sd</span>(satu_sampel)</span>
@@ -990,6 +1275,27 @@ window.Quarto = {
   40.000    4.915    3.019    0.477    2.023    0.966    3.950    5.881 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>length(satu_sampel)</code> : menghitung banyaknya data.</li>
+<li><code>mean(satu_sampel)</code> : menghitung rata-rata.</li>
+<li><code>sd(satu_sampel)</code> : menghitung simpangan baku.</li>
+<li><code>qt(0.975, df = n1 - 1)</code> : nilai kritis distribusi t.</li>
+<li><code>sqrt(n1)</code> : menghitung akar kuadrat.</li>
+<li><code>moe &lt;- t_krit * se_hat</code> : menyimpan nilai tersebut ke variabel <code>moe</code>.</li>
+</ul>
+<p><strong>Tujuan:</strong> Urutan hitungnya: ukuran sampel, rata-rata, simpangan baku, nilai kritis t, standard error, lalu <em>margin of error</em> (<code>moe</code>). Batas selang adalah rata-rata dikurangi dan ditambah <code>moe</code>.</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(satu_sampel, <span class="at">conf.level =</span> <span class="fl">0.95</span>)<span class="sc">$</span>conf.int   <span class="co"># fungsi bawaan R, hasil sama</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -998,10 +1304,26 @@ attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(satu_sampel, conf.level = 0.95)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>t.test()</code> menghitung selang yang sama secara otomatis. <code>$conf.int</code> mengambil bagian selang kepercayaannya saja.</p>
+</div>
+</div>
 <p><strong>Laporan:</strong> “Rata-rata waktu layar mahasiswa diperkirakan 4.92 jam per hari, dengan selang kepercayaan 95% antara 3.95 dan 5.88 jam (n = 40).”</p>
 </section>
-<section id="ci-untuk-proporsi" class="level3" data-number="7.2.4">
-<h3 data-number="7.2.4" class="anchored" data-anchor-id="ci-untuk-proporsi"><span class="header-section-number">7.2.4</span> CI untuk Proporsi</h3>
+<section id="ci-untuk-proporsi" class="level4">
+<h4 class="anchored" data-anchor-id="ci-untuk-proporsi">CI untuk Proporsi</h4>
 <p><span class="math display">\[\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \qquad \text{syarat: } n\hat{p} \geq 10 \text{ dan } n(1-\hat{p}) \geq 10\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>x_ya <span class="ot">&lt;-</span> <span class="dv">138</span>; n_resp <span class="ot">&lt;-</span> <span class="dv">400</span>      <span class="co"># 138 dari 400 responden memakai QRIS setiap hari</span></span>
@@ -1020,11 +1342,32 @@ attr(,"conf.level")
       138       262 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>x_ya &lt;- 138</code> : menyimpan nilai tersebut ke variabel <code>x_ya</code>.</li>
+<li><code>p_hat &lt;- x_ya / n_resp</code> : menyimpan nilai tersebut ke variabel <code>p_hat</code>.</li>
+<li><code>sqrt(p_hat * (1 - p_hat) / n_resp)</code> : menghitung akar kuadrat.</li>
+<li><code>qnorm(0.975)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>round(se_p, 4)</code> : membulatkan angka.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>p_hat</code> adalah proporsi sampel. SE proporsi dan <em>margin of error</em> dihitung dari rumusnya. Baris terakhir memeriksa syarat pendekatan normal, yaitu banyaknya “ya” dan “tidak” sama-sama cukup besar.</p>
+</div>
+</div>
 <p>“Sekitar 34,5% responden memakai QRIS setiap hari, margin of error <span class="math inline">\(\pm\)</span> 4.7 poin persentase (kepercayaan 95%)” – format inilah yang sering dikutip media dari hasil survei.</p>
 </section>
 </section>
-<section id="menafsirkan-selang-kepercayaan-dengan-benar" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">7.3</span> Menafsirkan Selang Kepercayaan dengan Benar</h2>
+<section id="menafsirkan-selang-kepercayaan-dengan-benar" class="level3" data-number="1.9.3">
+<h3 data-number="1.9.3" class="anchored" data-anchor-id="menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">1.9.3</span> Menafsirkan Selang Kepercayaan dengan Benar</h3>
 <p>Kepercayaan 95% adalah sifat <strong>prosedurnya</strong>, bukan satu selang tertentu: jika pengambilan sampel dan perhitungan selang diulang berkali-kali, sekitar 95% selang yang dihasilkan akan memuat <span class="math inline">\(\mu\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
@@ -1047,6 +1390,29 @@ attr(,"conf.level")
 <p><img src="bab-1_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(7)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>B &lt;- 100</code> : menyimpan nilai tersebut ke variabel <code>B</code>.</li>
+<li><code>replicate(...)</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>sample(populasi, 40)</code> : mengambil sampel acak.</li>
+<li><code>mean(s_i)</code> : menghitung rata-rata.</li>
+<li><code>qt(0.975, 39)</code> : nilai kritis distribusi t.</li>
+<li><code>sd(s_i)</code> : menghitung simpangan baku.</li>
+<li><code>memuat &lt;- selang[, "bawah"] &lt;= mu &amp; selang[, "atas"] &gt;= mu</code> : menyimpan nilai tersebut ke variabel <code>memuat</code>.</li>
+</ul>
+<p><strong>Tujuan:</strong> Simulasi ini membuat 100 selang kepercayaan dari 100 sampel berbeda. <code>segments()</code> menggambar tiap selang, merah jika tidak memuat <span class="math inline">\(\mu\)</span>. Arti “95%” adalah sifat metodenya dalam jangka panjang, bukan peluang untuk satu selang tertentu.</p>
 </div>
 </div>
 <p>Garis merah adalah selang yang <strong>gagal</strong> memuat <span class="math inline">\(\mu\)</span>. Kita tidak pernah tahu apakah selang <em>kita</em> termasuk yang merah – tetapi kita tahu prosedurnya berhasil sekitar 95% dari waktu.</p>
@@ -1085,8 +1451,8 @@ attr(,"conf.level")
 </tbody>
 </table>
 </section>
-<section id="faktor-yang-memengaruhi-lebar-selang" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="faktor-yang-memengaruhi-lebar-selang"><span class="header-section-number">7.4</span> Faktor yang Memengaruhi Lebar Selang</h2>
+<section id="faktor-yang-memengaruhi-lebar-selang" class="level3" data-number="1.9.4">
+<h3 data-number="1.9.4" class="anchored" data-anchor-id="faktor-yang-memengaruhi-lebar-selang"><span class="header-section-number">1.9.4</span> Faktor yang Memengaruhi Lebar Selang</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1153,11 +1519,32 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>qt(1 - (1 - conf) / 2, n - 1)</code> : nilai kritis distribusi t.</li>
+<li><code>sqrt(n)</code> : menghitung akar kuadrat.</li>
+<li><code>outer(...)</code> : menghitung semua kombinasi dua deretan nilai.</li>
+<li><code>lebar(n, s = 3, conf = cf)</code> : fungsi buatan untuk menghitung lebar selang.</li>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+</ul>
+<p><strong>Tujuan:</strong> Fungsi <code>lebar()</code> menghitung lebar selang. <code>outer()</code> mencoba semua kombinasi ukuran sampel dan tingkat kepercayaan. Selang makin lebar jika kepercayaan dinaikkan, dan makin sempit jika sampel diperbesar.</p>
+</div>
+</div>
 <hr>
 </section>
 </section>
-<section id="menentukan-ukuran-sampel" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Menentukan Ukuran Sampel</h1>
+<section id="menentukan-ukuran-sampel" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="menentukan-ukuran-sampel"><span class="header-section-number">1.10</span> Menentukan Ukuran Sampel</h2>
 <p>Sebelum survei, peneliti biasanya menetapkan margin of error (<span class="math inline">\(E\)</span>) yang diinginkan lalu menghitung <span class="math inline">\(n\)</span> minimum (<strong>selalu dibulatkan ke atas</strong>).</p>
 <table class="caption-top table">
 <colgroup>
@@ -1194,6 +1581,25 @@ attr(,"conf.level")
 <pre><code>[1] 189</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>function()</code> : membuat fungsi sendiri supaya bisa dipakai berulang.</li>
+<li><code>ceiling(...)</code> : membulatkan ke atas.</li>
+<li><code>qnorm(1 - (1 - conf) / 2)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>n_mean(sigma = 3.5, E = 0.5)</code> : fungsi buatan: sampel minimum untuk menaksir rata-rata.</li>
+</ul>
+<p><strong>Tujuan:</strong> Dua fungsi buatan: <code>n_mean()</code> untuk menaksir rata-rata dan <code>n_prop()</code> untuk menaksir proporsi. <code>ceiling()</code> membulatkan ke atas karena jumlah sampel harus bilangan utuh. <code>p = 0.5</code> dipakai sebagai pilihan paling aman.</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">MoE =</span> <span class="fu">c</span>(<span class="st">"5%"</span>, <span class="st">"3%"</span>, <span class="st">"2%"</span>, <span class="st">"1%"</span>),</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_minimum =</span> <span class="fu">sapply</span>(<span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>), n_prop)),</span>
@@ -1228,6 +1634,25 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>kable(...)</code> : menampilkan tabel yang rapi.</li>
+<li><code>data.frame(...)</code> : menyusun data menjadi tabel.</li>
+<li><code>c("5%", "3%", "2%", "1%")</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>sapply(c(0.05, 0.03, 0.02, 0.01), n_prop)</code> : menjalankan fungsi pada setiap elemen, hasilnya diringkas.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>sapply()</code> menghitung ukuran sampel minimum untuk empat target <em>margin of error</em>. Makin kecil galat yang diinginkan, makin cepat kebutuhan sampel bertambah.</p>
+</div>
+</div>
 <p>Survei nasional dengan margin of error sekitar <span class="math inline">\(\pm\)</span> 3% memerlukan sekitar 1.000–1.100 responden, <strong>berapa pun ukuran populasinya</strong> (asalkan populasi jauh lebih besar dari sampel). Memperkecil margin of error dari 2% ke 1% memerlukan sampel empat kali lipat.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1244,8 +1669,8 @@ attr(,"conf.level")
 </div>
 <hr>
 </section>
-<section id="studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</h1>
+<section id="studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">1.11</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</h2>
 <p><strong>Konteks:</strong> Dinas Koperasi ingin menaksir (1) proporsi UMKM kuliner yang menerima QRIS dan (2) rata-rata nilai transaksi QRIS harian per UMKM pengguna. Survei acak sederhana terhadap 250 UMKM dari daftar resmi menghasilkan data berikut.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -1264,8 +1689,29 @@ attr(,"conf.level")
   98000  334000  472000  553685  653000 2192000 </code></pre>
 </div>
 </div>
-<section id="langkah-1-estimasi-proporsi" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="langkah-1-estimasi-proporsi"><span class="header-section-number">9.1</span> Langkah 1: Estimasi Proporsi</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(2026)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>n_umkm &lt;- 250</code> : menyimpan nilai tersebut ke variabel <code>n_umkm</code>.</li>
+<li><code>rbinom(n_umkm, 1, 0.62)</code> : membuat data acak binomial, yaitu banyaknya “sukses”.</li>
+<li><code>rlnorm(...)</code> : membuat data acak log-normal (menjulur ke kanan).</li>
+<li><code>sum(terima_qris)</code> : menjumlahkan nilai.</li>
+<li><code>summary(nilai_trx)</code> : menampilkan ringkasan hasil.</li>
+</ul>
+<p><strong>Tujuan:</strong> Data survei buatan: <code>rbinom()</code> menentukan UMKM mana yang menerima QRIS (1 = ya), dan <code>rlnorm()</code> membuat nilai transaksi yang menjulur ke kanan.</p>
+</div>
+</div>
+<section id="langkah-1-estimasi-proporsi" class="level3" data-number="1.11.1">
+<h3 data-number="1.11.1" class="anchored" data-anchor-id="langkah-1-estimasi-proporsi"><span class="header-section-number">1.11.1</span> Langkah 1: Estimasi Proporsi</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>p_hat_u <span class="ot">&lt;-</span> <span class="fu">mean</span>(terima_qris)</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>se_u <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p_hat_u <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat_u) <span class="sc">/</span> n_umkm)</span>
@@ -1282,9 +1728,29 @@ attr(,"conf.level")
 0.6600 0.0300 0.6013 0.7187 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>mean(terima_qris)</code> : menghitung rata-rata.</li>
+<li><code>sqrt(p_hat_u * (1 - p_hat_u) / n_umkm)</code> : menghitung akar kuadrat.</li>
+<li><code>c(-1, 1)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>qnorm(0.975)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>round(...)</code> : membulatkan angka.</li>
+</ul>
+<p><strong>Tujuan:</strong> Proporsi pengguna QRIS ditaksir beserta selang 95%. <code>c(-1, 1) * ...</code> adalah cara singkat menghitung batas bawah dan atas sekaligus.</p>
+</div>
+</div>
 </section>
-<section id="langkah-2-estimasi-rata-rata-nilai-transaksi" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">9.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</h2>
+<section id="langkah-2-estimasi-rata-rata-nilai-transaksi" class="level3" data-number="1.11.2">
+<h3 data-number="1.11.2" class="anchored" data-anchor-id="langkah-2-estimasi-rata-rata-nilai-transaksi"><span class="header-section-number">1.11.2</span> Langkah 2: Estimasi Rata-rata Nilai Transaksi</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(nilai_trx <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">breaks =</span> <span class="dv">25</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Nilai Transaksi QRIS Harian (UMKM pengguna)"</span>, <span class="at">xlab =</span> <span class="st">"Ribu Rp per hari"</span>,</span>
@@ -1297,6 +1763,22 @@ attr(,"conf.level")
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>hist(...)</code> : membuat histogram.</li>
+</ul>
+<p><strong>Tujuan:</strong> Histogram nilai transaksi (dalam ribuan rupiah) untuk melihat bentuk datanya sebelum membuat taksiran.</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ci_trx <span class="ot">&lt;-</span> <span class="fu">t.test</span>(nilai_trx)<span class="sc">$</span>conf.int</span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(nilai_trx), <span class="at">Mean =</span> <span class="fu">mean</span>(nilai_trx), <span class="at">Median =</span> <span class="fu">median</span>(nilai_trx),</span>
@@ -1306,9 +1788,30 @@ attr(,"conf.level")
    165 553685 472000  24623 505065 602304 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>t.test(nilai_trx)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+<li><code>length(nilai_trx)</code> : menghitung banyaknya data.</li>
+<li><code>mean(nilai_trx)</code> : menghitung rata-rata.</li>
+<li><code>median(nilai_trx)</code> : mencari nilai tengah.</li>
+<li><code>sd(nilai_trx)</code> : menghitung simpangan baku.</li>
+<li><code>sqrt(length(nilai_trx))</code> : menghitung akar kuadrat.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>t.test()</code> memberi selang kepercayaan rata-rata transaksi. Median ikut ditampilkan karena pada data menjulur, rata-rata tertarik oleh nilai yang besar.</p>
+</div>
+</div>
 </section>
-<section id="langkah-3-apakah-clt-dapat-diandalkan-di-sini" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="langkah-3-apakah-clt-dapat-diandalkan-di-sini"><span class="header-section-number">9.3</span> Langkah 3: Apakah CLT Dapat Diandalkan di Sini?</h2>
+<section id="langkah-3-apakah-clt-dapat-diandalkan-di-sini" class="level3" data-number="1.11.3">
+<h3 data-number="1.11.3" class="anchored" data-anchor-id="langkah-3-apakah-clt-dapat-diandalkan-di-sini"><span class="header-section-number">1.11.3</span> Langkah 3: Apakah CLT Dapat Diandalkan di Sini?</h3>
 <p>Datanya <strong>menjulur kanan</strong>. Kita periksa dengan <em>bootstrap</em>: mengambil ulang sampel (dengan pengembalian) dari data kita sendiri untuk meniru distribusi sampling <span class="math inline">\(\bar{x}\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">11</span>)</span>
@@ -1325,6 +1828,29 @@ attr(,"conf.level")
 </div>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(11)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>replicate(...)</code> : mengulang perintah yang sama berkali-kali dan mengumpulkan hasilnya.</li>
+<li><code>mean(sample(nilai_trx, replace = TRUE))</code> : menghitung rata-rata.</li>
+<li><code>sample(nilai_trx, replace = TRUE)</code> : mengambil sampel acak.</li>
+<li><code>hist(...)</code> : membuat histogram.</li>
+<li><code>curve(...)</code> : menggambar kurva dari sebuah rumus.</li>
+<li><code>dnorm(...)</code> : tinggi kurva distribusi normal.</li>
+<li><code>sd(nilai_trx)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> <em>Bootstrap</em> mengambil sampel ulang dari data sendiri dengan pengembalian (<code>replace = TRUE</code>) sebanyak 5.000 kali. Jika histogramnya mendekati kurva normal merah, penggunaan CLT dapat diterima.</p>
+</div>
+</div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">quantile</span>(boot_mean, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>)))   <span class="co"># selang bootstrap persentil 95%</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1332,10 +1858,28 @@ attr(,"conf.level")
 506082 605874 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(quantile(boot_mean, c(0.025, 0.975)))</code> : membulatkan angka.</li>
+<li><code>quantile(boot_mean, c(0.025, 0.975))</code> : mencari persentil data.</li>
+<li><code>c(0.025, 0.975)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>quantile()</code> mengambil persentil 2,5% dan 97,5% dari rata-rata bootstrap sebagai selang 95% tanpa asumsi normal.</p>
+</div>
+</div>
 <p>Distribusi <em>bootstrap</em> <span class="math inline">\(\bar{x}\)</span> hampir berbentuk lonceng dan selang <em>bootstrap</em> hampir sama dengan selang t. Dengan <span class="math inline">\(n = 165\)</span> pengguna, CLT bekerja baik meskipun data individunya menceng.</p>
 </section>
-<section id="langkah-4-merencanakan-survei-lanjutan" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="langkah-4-merencanakan-survei-lanjutan"><span class="header-section-number">9.4</span> Langkah 4: Merencanakan Survei Lanjutan</h2>
+<section id="langkah-4-merencanakan-survei-lanjutan" class="level3" data-number="1.11.4">
+<h3 data-number="1.11.4" class="anchored" data-anchor-id="langkah-4-merencanakan-survei-lanjutan"><span class="header-section-number">1.11.4</span> Langkah 4: Merencanakan Survei Lanjutan</h3>
 <p>Dinas ingin survei tahun depan menghasilkan margin of error proporsi <span class="math inline">\(\pm\)</span> 3% dan rata-rata transaksi <span class="math inline">\(\pm\)</span> Rp 30.000 (kepercayaan 95%).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_untuk_proporsi =</span> <span class="fu">n_prop</span>(<span class="at">E =</span> <span class="fl">0.03</span>, <span class="at">p =</span> p_hat_u),</span>
@@ -1345,9 +1889,28 @@ attr(,"conf.level")
                   958                   427 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>n_prop(E = 0.03, p = p_hat_u)</code> : fungsi buatan: sampel minimum untuk menaksir proporsi.</li>
+<li><code>n_mean(sigma = sd(nilai_trx), E = 30000)</code> : fungsi buatan: sampel minimum untuk menaksir rata-rata.</li>
+<li><code>sd(nilai_trx)</code> : menghitung simpangan baku.</li>
+</ul>
+<p><strong>Tujuan:</strong> Fungsi dari bagian ukuran sampel dipakai kembali untuk merencanakan survei lanjutan, memakai hasil survei sekarang sebagai perkiraan awal.</p>
+</div>
+</div>
 </section>
-<section id="pertanyaan-diskusi-dan-jawaban" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.5</span> Pertanyaan Diskusi dan Jawaban</h2>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="1.11.5">
+<h3 data-number="1.11.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">1.11.5</span> Pertanyaan Diskusi dan Jawaban</h3>
 <p><strong>1. Bagaimana melaporkan hasil proporsi?</strong></p>
 <p>“Diperkirakan 66% UMKM kuliner telah menerima QRIS (CI 95%: 60.1%–71.9%; n = 250).” Kalimat ini memuat <em>point estimate</em>, selang, tingkat kepercayaan, dan ukuran sampel.</p>
 <p><strong>2. Mengapa median transaksi jauh di bawah mean, dan mana yang dilaporkan?</strong></p>
@@ -1359,10 +1922,10 @@ attr(,"conf.level")
 <hr>
 </section>
 </section>
-<section id="latihan-mandiri" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Latihan Mandiri</h1>
-<section id="latihan-utama-berat-kemasan-kopi-bubuk" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="latihan-utama-berat-kemasan-kopi-bubuk"><span class="header-section-number">10.1</span> Latihan Utama: Berat Kemasan Kopi Bubuk</h2>
+<section id="latihan-mandiri" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">1.12</span> Latihan Mandiri</h2>
+<section id="latihan-utama-berat-kemasan-kopi-bubuk" class="level3" data-number="1.12.1">
+<h3 data-number="1.12.1" class="anchored" data-anchor-id="latihan-utama-berat-kemasan-kopi-bubuk"><span class="header-section-number">1.12.1</span> Latihan Utama: Berat Kemasan Kopi Bubuk</h3>
 <p><strong>Konteks:</strong> Mesin pengisi kopi bubuk dirancang mengisi kemasan dengan rata-rata 250 gram. Dari data historis, simpangan baku pengisian <span class="math inline">\(\sigma = 6\)</span> gram. Petugas QC mengambil sampel acak 36 kemasan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">99</span>)</span>
@@ -1373,8 +1936,27 @@ attr(,"conf.level")
   230.3   244.9   249.1   247.4   251.4   256.9 </code></pre>
 </div>
 </div>
-<section id="tugas-1-hitung-se-dan-jelaskan-maknanya" class="level3" data-number="10.1.1">
-<h3 data-number="10.1.1" class="anchored" data-anchor-id="tugas-1-hitung-se-dan-jelaskan-maknanya"><span class="header-section-number">10.1.1</span> Tugas 1: Hitung SE dan jelaskan maknanya</h3>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>set.seed(99)</code> : mengunci bilangan acak supaya hasilnya sama setiap kali dijalankan.</li>
+<li><code>round(rnorm(36, mean = 248.5, sd = 6), 1)</code> : membulatkan angka.</li>
+<li><code>rnorm(36, mean = 248.5, sd = 6)</code> : membuat data acak berdistribusi normal (banyak data, rata-rata, simpangan baku).</li>
+<li><code>summary(berat)</code> : menampilkan ringkasan hasil.</li>
+</ul>
+<p><strong>Tujuan:</strong> Membuat data latihan 36 berat kemasan. <code>summary()</code> menampilkan minimum, kuartil, median, rata-rata, dan maksimum.</p>
+</div>
+</div>
+<section id="tugas-1-hitung-se-dan-jelaskan-maknanya" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-1-hitung-se-dan-jelaskan-maknanya">Tugas 1: Hitung SE dan jelaskan maknanya</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>sigma_k <span class="ot">&lt;-</span> <span class="dv">6</span>; n_k <span class="ot">&lt;-</span> <span class="fu">length</span>(berat)</span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>sigma_k <span class="sc">/</span> <span class="fu">sqrt</span>(n_k)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1382,20 +1964,55 @@ attr(,"conf.level")
 <pre><code>[1] 1</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>sigma_k &lt;- 6</code> : menyimpan nilai tersebut ke variabel <code>sigma_k</code>.</li>
+<li><code>length(berat)</code> : menghitung banyaknya data.</li>
+<li><code>sqrt(n_k)</code> : menghitung akar kuadrat.</li>
+</ul>
+<p><strong>Tujuan:</strong> Standard error dengan <span class="math inline">\(\sigma\)</span> diketahui: <span class="math inline">\(\sigma/\sqrt{n}\)</span>.</p>
+</div>
+</div>
 <p><strong>Jawaban:</strong> SE = <span class="math inline">\(6/6 = 1\)</span> gram. Rata-rata dari 36 kemasan biasanya meleset sekitar 1 gram dari rata-rata sebenarnya – jauh lebih kecil daripada variasi berat antarkemasan (6 gram).</p>
 </section>
-<section id="tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram" class="level3" data-number="10.1.2">
-<h3 data-number="10.1.2" class="anchored" data-anchor-id="tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram"><span class="header-section-number">10.1.2</span> Tugas 2: Jika mesin bekerja benar (<span class="math inline">\(\mu = 250\)</span>), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?</h3>
+<section id="tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-2-jika-mesin-bekerja-benar-mu-250-berapa-peluang-rata-rata-36-kemasan-kurang-dari-248-gram">Tugas 2: Jika mesin bekerja benar (<span class="math inline">\(\mu = 250\)</span>), berapa peluang rata-rata 36 kemasan kurang dari 248 gram?</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">248</span>, <span class="at">mean =</span> <span class="dv">250</span>, <span class="at">sd =</span> sigma_k <span class="sc">/</span> <span class="fu">sqrt</span>(n_k))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.02275013</code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>pnorm(...)</code> : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.</li>
+<li><code>sqrt(n_k)</code> : menghitung akar kuadrat.</li>
+</ul>
+<p><strong>Tujuan:</strong> <code>pnorm()</code> menghitung peluang di sebelah kiri 248 pada distribusi rata-rata sampel (simpangan bakunya adalah SE, bukan <span class="math inline">\(\sigma\)</span>).</p>
+</div>
+</div>
 <p><strong>Jawaban:</strong> <span class="math inline">\(z = (248 - 250)/1 = -2\)</span>, sehingga peluangnya sekitar 0.0228. Kejadian ini jarang jika mesin bekerja benar – gagasan yang menjadi dasar uji hipotesis di Pertemuan 10.</p>
 </section>
-<section id="tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui" class="level3" data-number="10.1.3">
-<h3 data-number="10.1.3" class="anchored" data-anchor-id="tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui"><span class="header-section-number">10.1.3</span> Tugas 3: Hitung CI 95% untuk rata-rata berat (<span class="math inline">\(\sigma\)</span> diketahui)</h3>
+<section id="tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-3-hitung-ci-95-untuk-rata-rata-berat-sigma-diketahui">Tugas 3: Hitung CI 95% untuk rata-rata berat (<span class="math inline">\(\sigma\)</span> diketahui)</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>ci_z <span class="ot">&lt;-</span> <span class="fu">mean</span>(berat) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> sigma_k <span class="sc">/</span> <span class="fu">sqrt</span>(n_k)</span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">x_bar =</span> <span class="fu">mean</span>(berat), <span class="at">Bawah =</span> ci_z[<span class="dv">1</span>], <span class="at">Atas =</span> ci_z[<span class="dv">2</span>]), <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1404,9 +2021,29 @@ attr(,"conf.level")
 247.40 245.44 249.36 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>mean(berat)</code> : menghitung rata-rata.</li>
+<li><code>c(-1, 1)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>qnorm(0.975)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>sqrt(n_k)</code> : menghitung akar kuadrat.</li>
+<li><code>round(...)</code> : membulatkan angka.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang kepercayaan 95% dengan nilai z, karena <span class="math inline">\(\sigma\)</span> dianggap diketahui.</p>
+</div>
+</div>
 </section>
-<section id="tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t" class="level3" data-number="10.1.4">
-<h3 data-number="10.1.4" class="anchored" data-anchor-id="tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t"><span class="header-section-number">10.1.4</span> Tugas 4: Hitung CI 95% jika <span class="math inline">\(\sigma\)</span> dianggap tidak diketahui (t)</h3>
+<section id="tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-4-hitung-ci-95-jika-sigma-dianggap-tidak-diketahui-t">Tugas 4: Hitung CI 95% jika <span class="math inline">\(\sigma\)</span> dianggap tidak diketahui (t)</h4>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t.test</span>(berat)<span class="sc">$</span>conf.int, <span class="dv">2</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1420,13 +2057,34 @@ attr(,"conf.level")
    6.366    2.030    1.960 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>round(t.test(berat)$conf.int, 2)</code> : membulatkan angka.</li>
+<li><code>t.test(berat)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>sd(berat)</code> : menghitung simpangan baku.</li>
+<li><code>qt(0.975, 35)</code> : nilai kritis distribusi t.</li>
+<li><code>qnorm(0.975)</code> : mencari nilai z dari sebuah peluang.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang dengan distribusi t, memakai simpangan baku sampel. Nilai kritis t dan z ditampilkan untuk dibandingkan.</p>
+</div>
+</div>
 </section>
-<section id="tugas-5-tafsirkan-hasilnya" class="level3" data-number="10.1.5">
-<h3 data-number="10.1.5" class="anchored" data-anchor-id="tugas-5-tafsirkan-hasilnya"><span class="header-section-number">10.1.5</span> Tugas 5: Tafsirkan hasilnya</h3>
+<section id="tugas-5-tafsirkan-hasilnya" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-5-tafsirkan-hasilnya">Tugas 5: Tafsirkan hasilnya</h4>
 <p><strong>Jawaban:</strong> Selang z dan selang t sangat mirip karena <span class="math inline">\(n = 36\)</span> cukup besar (t kritis hanya sedikit di atas 1,96) dan <span class="math inline">\(s\)</span> dekat dengan <span class="math inline">\(\sigma\)</span>. Jika nilai 250 tidak berada di dalam selang, data memberi indikasi bahwa rata-rata pengisian mesin berbeda dari target – yang dapat dikonfirmasi dengan uji hipotesis. Hasil sampel ini: 250 berada di luar selang z.</p>
 </section>
-<section id="tugas-6-tantangan-ukuran-sampel" class="level3" data-number="10.1.6">
-<h3 data-number="10.1.6" class="anchored" data-anchor-id="tugas-6-tantangan-ukuran-sampel"><span class="header-section-number">10.1.6</span> Tugas 6 (Tantangan): Ukuran sampel</h3>
+<section id="tugas-6-tantangan-ukuran-sampel" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-6-tantangan-ukuran-sampel">Tugas 6 (Tantangan): Ukuran sampel</h4>
 <p>Berapa kemasan yang harus diambil agar margin of error CI 95% hanya <span class="math inline">\(\pm\)</span> 1 gram? Dan <span class="math inline">\(\pm\)</span> 0,5 gram?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">MoE_1 =</span> <span class="fu">n_mean</span>(<span class="at">sigma =</span> <span class="dv">6</span>, <span class="at">E =</span> <span class="dv">1</span>), <span class="at">MoE_0.5 =</span> <span class="fu">n_mean</span>(<span class="at">sigma =</span> <span class="dv">6</span>, <span class="at">E =</span> <span class="fl">0.5</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1435,11 +2093,28 @@ attr(,"conf.level")
     139     554 </code></pre>
 </div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>n_mean(sigma = 6, E = 1)</code> : fungsi buatan: sampel minimum untuk menaksir rata-rata.</li>
+</ul>
+<p><strong>Tujuan:</strong> Menghitung sampel minimum untuk dua target galat. Perhatikan pengaruhnya saat galat diperkecil menjadi separuh.</p>
+</div>
+</div>
 <p><strong>Jawaban:</strong> 139 kemasan untuk <span class="math inline">\(\pm\)</span> 1 gram dan 554 kemasan untuk <span class="math inline">\(\pm\)</span> 0,5 gram – membagi dua margin of error membutuhkan sampel empat kali lipat.</p>
 </section>
 </section>
-<section id="latihan-tambahan-self-check" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">10.2</span> Latihan Tambahan (Self-Check)</h2>
+<section id="latihan-tambahan-self-check" class="level3" data-number="1.12.2">
+<h3 data-number="1.12.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">1.12.2</span> Latihan Tambahan (Self-Check)</h3>
 <p>Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.</p>
 <p><strong>Soal A.</strong> Waktu tunggu layanan pelanggan berdistribusi menjulur kanan dengan <span class="math inline">\(\mu = 8\)</span> menit dan <span class="math inline">\(\sigma = 6\)</span> menit. Untuk sampel acak 64 panggilan, tentukan mean, SE, dan bentuk distribusi sampling <span class="math inline">\(\bar{x}\)</span>, lalu hitung <span class="math inline">\(P(\bar{x} &gt; 9)\)</span>.</p>
 <div class="cell">
@@ -1447,12 +2122,47 @@ attr(,"conf.level")
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean = 8; SE = 6 / sqrt(64) = 0.75; bentuk mendekati normal (CLT, n = 64)</span></span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">9</span>, <span class="at">mean =</span> <span class="dv">8</span>, <span class="at">sd =</span> <span class="fl">0.75</span>)    <span class="co"># z = 1.33 -&gt; sekitar 0.0912</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>pnorm(9, mean = 8, sd = 0.75)</code> : menghitung peluang kumulatif (luas di sebelah kiri) pada distribusi normal.</li>
+</ul>
+<p><strong>Tujuan:</strong> Kunci jawaban ini tidak dijalankan (<code>eval: false</code>). SE dihitung, lalu peluang di sebelah kanan 9 diperoleh dengan <code>1 - pnorm()</code>.</p>
+</div>
+</div>
 <p><strong>Soal B.</strong> Survei 1.200 pemilih menunjukkan 54% mendukung sebuah kebijakan. Hitung CI 95% dan margin of error-nya.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fl">0.54</span>; n <span class="ot">&lt;-</span> <span class="dv">1200</span></span>
 <span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>moe <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)   <span class="co"># 0.0282 -&gt; +- 2.8 poin persentase</span></span>
 <span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>p <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> moe                            <span class="co"># 0.512 sampai 0.568</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>p &lt;- 0.54</code> : menyimpan nilai tersebut ke variabel <code>p</code>.</li>
+<li><code>qnorm(0.975)</code> : mencari nilai z dari sebuah peluang.</li>
+<li><code>sqrt(p * (1 - p) / n)</code> : menghitung akar kuadrat.</li>
+<li><code>c(-1, 1)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Menghitung <em>margin of error</em> dan selang kepercayaan untuk proporsi 54% dari 1.200 responden.</p>
+</div>
 </div>
 <p><strong>Soal C.</strong> Sepuluh pengukuran pH air limbah: 6,8; 7,1; 6,9; 7,4; 7,0; 6,7; 7,2; 7,3; 6,9; 7,1. Hitung CI 95% untuk rata-rata pH secara manual dengan distribusi t lalu periksa dengan <code>t.test()</code>.</p>
 <div class="cell">
@@ -1462,6 +2172,27 @@ attr(,"conf.level")
 <span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(ph) <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">9</span>) <span class="sc">*</span> <span class="fu">sd</span>(ph) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">10</span>)   <span class="co"># 6.885 sampai 7.195</span></span>
 <span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(ph)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><code>c(...)</code> : menggabungkan beberapa nilai menjadi satu deretan.</li>
+<li><code>mean(ph)</code> : menghitung rata-rata.</li>
+<li><code>qt(0.975, 9)</code> : nilai kritis distribusi t.</li>
+<li><code>sd(ph)</code> : menghitung simpangan baku.</li>
+<li><code>sqrt(10)</code> : menghitung akar kuadrat.</li>
+<li><code>t.test(ph)</code> : menjalankan uji t, lengkap dengan p-value dan selang kepercayaan.</li>
+</ul>
+<p><strong>Tujuan:</strong> Selang t dihitung dua cara, manual dan dengan <code>t.test()</code>, yang seharusnya memberi hasil sama.</p>
+</div>
+</div>
 <p><strong>Soal D.</strong> Sebuah media menulis: “Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tingkat kepuasan antara 62% dan 68%.” Perbaiki tafsiran ini.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kunci jawaban:</span></span>
@@ -1469,11 +2200,24 @@ attr(,"conf.level")
 <span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a><span class="co"># populasi berada antara 62% dan 68%." CI menaksir PARAMETER populasi (proporsi yang puas),</span></span>
 <span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a><span class="co"># bukan rentang nilai individu.</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Catatan Kode
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tujuan:</strong> Bagian ini hanya berisi komentar: penjelasan cara menafsirkan selang kepercayaan yang benar.</p>
+</div>
+</div>
 <hr>
 </section>
 </section>
-<section id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Kesalahan Umum dalam Sampling Distribution dan Estimasi</h1>
+<section id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi"><span class="header-section-number">1.13</span> Kesalahan Umum dalam Sampling Distribution dan Estimasi</h2>
 <ol type="1">
 <li><strong>Menyamakan distribusi sampel dengan distribusi sampling</strong> – yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.</li>
 <li><strong>Mengira CLT membuat data menjadi normal</strong> – CLT berbicara tentang distribusi rata-rata, bukan data individu.</li>
@@ -1489,8 +2233,8 @@ attr(,"conf.level")
 </ol>
 <hr>
 </section>
-<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Cheat Sheet: Fungsi R yang Digunakan</h1>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="1.14">
+<h2 data-number="1.14" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">1.14</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 44%">
@@ -1559,8 +2303,8 @@ attr(,"conf.level")
 </table>
 <hr>
 </section>
-<section id="glosarium-istilah" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Glosarium Istilah</h1>
+<section id="glosarium-istilah" class="level2" data-number="1.15">
+<h2 data-number="1.15" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">1.15</span> Glosarium Istilah</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1633,8 +2377,8 @@ attr(,"conf.level")
 </table>
 <hr>
 </section>
-<section id="rangkuman-dan-kesimpulan" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> Rangkuman dan Kesimpulan</h1>
+<section id="rangkuman-dan-kesimpulan" class="level2" data-number="1.16">
+<h2 data-number="1.16" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">1.16</span> Rangkuman dan Kesimpulan</h2>
 <ol type="1">
 <li>Distribusi sampling menggambarkan bagaimana sebuah statistik bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika inferensial.</li>
 <li><span class="math inline">\(\bar{x}\)</span> dan <span class="math inline">\(\hat{p}\)</span> adalah penaksir tak bias dengan SE masing-masing <span class="math inline">\(\sigma/\sqrt{n}\)</span> dan <span class="math inline">\(\sqrt{p(1-p)/n}\)</span>.</li>
@@ -1648,8 +2392,8 @@ attr(,"conf.level")
 </blockquote>
 <hr>
 </section>
-<section id="referensi-pendukung" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> Referensi Pendukung</h1>
+<section id="referensi-pendukung" class="level2" data-number="1.17">
+<h2 data-number="1.17" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">1.17</span> Referensi Pendukung</h2>
 <p>Materi ini merangkum topik distribusi sampling dan estimasi (<em>sampling distributions and confidence intervals</em>) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
 <ul>
 <li>Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 9: Sampling Distribution dan Estimasi.</li>
