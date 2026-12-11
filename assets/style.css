@@ -220,3 +220,75 @@ tbody tr:hover { background: var(--accent-soft); }
 .kontak a + a { border-left: 1px solid var(--line); }
 .kontak a:hover { background: var(--accent); color: #fff; }
 .kontak a::after { display: none !important; }
+
+/* ===== BLOK SUBBAB & KETERBACAAN ===== */
+:root { --ink: #151026; --muted: #4a4460; }
+section.level1 > h1, h2:not(#toc-title) {
+  position: relative; margin: 2.75rem 0 1.25rem; padding: .85rem 3.5rem .85rem 1.1rem;
+  font-size: 1.4rem; color: #fff; border: 0; border-left: 7px solid var(--highlight); border-radius: 10px;
+  background: linear-gradient(120deg, #35196b, #6a45b5);
+}
+section.level1 > h1 .header-section-number, h2:not(#toc-title) .header-section-number { color: #ffd45c; }
+section.level1 > h1::after, h2:not(#toc-title)::after {
+  content: ""; position: absolute; right: 1.1rem; bottom: 50%; margin-bottom: -10px; width: 26px; height: 20px; opacity: 1;
+  background: linear-gradient(#fff, #fff) left bottom / 6px 45% no-repeat,
+              linear-gradient(var(--highlight), var(--highlight)) center bottom / 6px 100% no-repeat,
+              linear-gradient(#fff, #fff) right bottom / 6px 70% no-repeat;
+}
+/* 3.1: satu keluarga ungu dengan 3, versi muda */
+h2:not(#toc-title) { color: #35196b; background: #ebe4fa; border-left-color: #6a45b5; }
+h2:not(#toc-title) .header-section-number { color: #6a45b5; }
+h2:not(#toc-title)::after {
+  background: linear-gradient(#6a45b5, #6a45b5) left bottom / 6px 45% no-repeat,
+              linear-gradient(var(--highlight), var(--highlight)) center bottom / 6px 100% no-repeat,
+              linear-gradient(#6a45b5, #6a45b5) right bottom / 6px 70% no-repeat;
+}
+h3 { padding: .15rem 0 .15rem .8rem; color: #35196b; background: none; border-left: 4px solid #b7a3e6; border-radius: 0; }
+h4 { color: #35196b; }
+.header-section-number { color: var(--accent); }
+code span.co, code span.do { color: #4d5566; }
+pre:not(.sourceCode) code { color: #151026; }
+
+/* ===== SIDEBAR KIRI: hiasan & animasi ===== */
+#quarto-sidebar {
+  background: radial-gradient(circle at 0% 22%, rgba(106,69,181,.16) 0 90px, transparent 91px),
+              radial-gradient(circle at 105% 48%, rgba(242,183,5,.18) 0 70px, transparent 71px),
+              linear-gradient(180deg, #f1ecfc, #fbfaff 55%, #f1ecfc);
+}
+/* logo di atas kartu putih */
+#quarto-sidebar::before {
+  background-color: #fff; border-radius: 16px; border-top: 4px solid var(--highlight);
+  box-shadow: 0 10px 22px -14px rgba(75,42,140,.7); flex: none;
+}
+/* foto: cincin warna berputar */
+@property --sudut { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+#quarto-sidebar .sidebar-header::before {
+  width: 124px; border: 5px solid transparent; margin: 1.2rem auto .9rem;
+  background: url("../images/author/fadil.png") center 26% / cover no-repeat padding-box,
+              linear-gradient(#fff, #fff) padding-box,
+              conic-gradient(from var(--sudut), #4b2a8c, #f2b705, #b7a3e6, #4b2a8c) border-box;
+  box-shadow: 0 12px 26px -12px rgba(75,42,140,.75);
+  animation: putar 6s linear infinite;
+}
+@keyframes putar { to { --sudut: 360deg; } }
+#quarto-sidebar .sidebar-title a::after {
+  content: ""; display: block; width: 46px; height: 4px; margin: .45rem auto 0; border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--highlight));
+}
+#quarto-sidebar .sidebar-title a::after { display: none; }
+#quarto-sidebar .sidebar-title > a::after { display: block; }
+#quarto-sidebar .sidebar-header .sidebar-tools-main a {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #fff;
+  color: var(--accent); box-shadow: 0 6px 14px -10px rgba(75,42,140,.9); transition: transform .2s;
+}
+#quarto-sidebar .sidebar-header .sidebar-tools-main a:hover { color: var(--accent); transform: translateY(-3px); }
+/* menu bab jadi kartu */
+#quarto-sidebar .sidebar-link { margin: 4px 8px; padding: 9px 12px; background: #fff; border: 1px solid #e4dbf6; border-radius: 12px; }
+#quarto-sidebar .sidebar-link:hover { border-color: var(--accent); }
+#quarto-sidebar .sidebar-link.active { border-color: transparent; background: linear-gradient(120deg, #35196b, #6a45b5);
+  box-shadow: inset 5px 0 0 var(--highlight), 0 10px 18px -12px rgba(75,42,140,.9); }
+/* grafik batang kecil di bawah menu (disembunyikan di layar pendek) */
+@media (min-width: 992px) and (min-height: 760px) {
+  #quarto-sidebar::after { content: ""; flex: none; height: 92px; margin: auto 1rem 1rem; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20320%20140%27%3E%3Cstyle%3E.l%7Bstroke-dasharray%3A1%3Banimation%3Ag%202.2s%20ease-out%20both%7D.b%7Btransform-origin%3A0%20125px%3Banimation%3An%20.9s%20ease-out%20both%7D.a%7Banimation%3Ap%203s%20ease-in-out%201.5s%20infinite%20alternate%20both%7D%40keyframes%20g%7Bfrom%7Bstroke-dashoffset%3A1%7Dto%7Bstroke-dashoffset%3A0%7D%7D%40keyframes%20n%7Bfrom%7Btransform%3AscaleY%280%29%7Dto%7Btransform%3AscaleY%281%29%7D%7D%40keyframes%20p%7Bfrom%7Bopacity%3A.45%7Dto%7Bopacity%3A1%7D%7D%40media%28prefers-reduced-motion%3Areduce%29%7B%2A%7Banimation%3Anone%21important%7D%7D%3C/style%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.00s%27%20x%3D%2718%27%20y%3D%2795%27%20width%3D%2726%27%20height%3D%2730%27%20rx%3D%276%27%20fill%3D%27%238b6ad1%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.12s%27%20x%3D%2760%27%20y%3D%2773%27%20width%3D%2726%27%20height%3D%2752%27%20rx%3D%276%27%20fill%3D%27%238b6ad1%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.24s%27%20x%3D%27102%27%20y%3D%2783%27%20width%3D%2726%27%20height%3D%2742%27%20rx%3D%276%27%20fill%3D%27%238b6ad1%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.36s%27%20x%3D%27144%27%20y%3D%2747%27%20width%3D%2726%27%20height%3D%2778%27%20rx%3D%276%27%20fill%3D%27%23f2b705%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.48s%27%20x%3D%27186%27%20y%3D%2765%27%20width%3D%2726%27%20height%3D%2760%27%20rx%3D%276%27%20fill%3D%27%238b6ad1%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.60s%27%20x%3D%27228%27%20y%3D%2733%27%20width%3D%2726%27%20height%3D%2792%27%20rx%3D%276%27%20fill%3D%27%238b6ad1%27/%3E%3Crect%20class%3D%27b%27%20style%3D%27animation-delay%3A0.72s%27%20x%3D%27270%27%20y%3D%2713%27%20width%3D%2726%27%20height%3D%27112%27%20rx%3D%276%27%20fill%3D%27%23f2b705%27/%3E%3Cpath%20d%3D%27M10%2C125H310%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.5%27%20stroke-width%3D%272%27/%3E%3C/svg%3E") center bottom / contain no-repeat; }
+}
+@media (prefers-reduced-motion: reduce) { #quarto-sidebar .sidebar-header::before { animation: none; } }
